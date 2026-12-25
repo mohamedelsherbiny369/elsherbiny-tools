@@ -730,6 +730,31 @@ body.tool-page .topnav-bar{flex:none}
 .brandmark .logo-art{fill:#c355f6} .menu,.menu a,.menu h4{text-align:left!important} .v7-sig-logo{fill:#c355f6}
 @media(max-width:640px){.stage{height:calc(100dvh - 57px)} .logo-wrapper{margin-top:52px} .status-pill{margin-top:6px;margin-bottom:8px}}
 </style>
+<style id="v11-nosleep">
+/* dropdown: desktop under Tools tab, phone centered */
+@media(min-width:641px){.dropdown .menu{position:absolute!important;left:auto!important;right:0!important;top:calc(100% + 10px)!important;transform:none!important;width:272px!important;max-height:none!important;overflow:visible!important}}
+@media(max-width:640px){.dropdown .menu{position:fixed!important;left:50%!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 64px)!important;transform:translateX(-50%)!important;width:min(320px,92vw)!important}}
+/* crown higher relative to logo: logo down, slightly smaller, tighter stack */
+.logo-wrapper{margin-top:calc(21dvh - 92px)!important}
+.logo-btn{width:min(292px,32vw)!important}
+.logo-hint{margin-top:8px!important}
+.status-pill{margin-top:8px!important;margin-bottom:8px!important;border-color:rgba(195,85,246,.45)!important}
+@media(max-width:640px){.logo-wrapper{margin-top:78px!important}.logo-btn{width:min(250px,62vw)!important}}
+/* settings box colored at all times (OFF calmer purple, ON stronger) */
+.control-card{background:linear-gradient(180deg,rgba(195,85,246,.11),rgba(133,48,196,.06))!important;border-color:rgba(195,85,246,.4)!important;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 34px rgba(195,85,246,.16),inset 0 1px 0 rgba(233,198,255,.12)!important}
+body.theme-on .control-card{background:linear-gradient(180deg,rgba(195,85,246,.16),rgba(133,48,196,.09))!important;border-color:rgba(195,85,246,.55)!important}
+.countdown{color:#e9c6ff!important;text-shadow:0 0 18px rgba(195,85,246,.35)}
+.progress-fill{background:#c355f6!important}
+.progress-track{background:rgba(195,85,246,.16)!important}
+.action-btn{border-color:rgba(195,85,246,.35)!important;background:rgba(195,85,246,.06)!important;color:#e9c6ff!important}
+.action-btn--primary{background:#c355f6!important;border-color:transparent!important;color:#fff!important}
+.action-btn--primary:hover:not(:disabled){background:#d175f8!important;color:#fff!important}
+.preset-btn{border-color:rgba(195,85,246,.32)!important;background:rgba(195,85,246,.05)!important;color:#e9c6ff!important}
+.preset-btn.selected{background:#c355f6!important;border-color:transparent!important;color:#fff!important}
+.input-area input{border-color:rgba(195,85,246,.4)!important}
+.input-label{color:#c9a6e8!important}
+.flogo,.v7-sig-logo{fill:#c355f6!important}.flogo path,.v7-sig-logo path{fill:#c355f6!important}
+</style>
 </head>
 <body class="theme-off pre-splash">
 
