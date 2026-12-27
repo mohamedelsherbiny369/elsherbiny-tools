@@ -680,5 +680,15 @@ Keep my screen awake while playing</label>
      wakeHeld:!!wakeLock,sleepMin:sleepMin,level:+level.toFixed(3)};};
 })();
 </script>
+<script>
+/* Elsherbiny Tools shared-shell session cleanup: read-only check. If the
+   typing tool's static session cookie is absent, a new browser session has
+   started, so delete its temporary session cache. Never sets the cookie. */
+(function(){try{
+ if(!/(?:^|; )et_session=1(?:;|$)/.test(document.cookie)&&
+    localStorage.getItem('et-typing-session-v1')!==null)
+   localStorage.removeItem('et-typing-session-v1');
+}catch(e){}})();
+</script>
 </body>
 </html>

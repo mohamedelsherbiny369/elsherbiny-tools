@@ -393,12 +393,28 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
  background:rgba(10,8,18,.72);backdrop-filter:blur(3px);border-radius:18px;color:#f6ecff;font-size:16px;font-weight:600;padding:20px;z-index:2}
 .tt-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .tt-hint{font-size:13px;color:var(--muted)}
-.tt-results{text-align:center;padding:8px 0 2px}
-.tt-results .big{font-family:'JetBrains Mono',monospace;font-size:64px;font-weight:700;color:#f6ecff;line-height:1.05}
-.tt-results .biglab{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
-.tt-rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
-.tt-rgrid .stat{padding:12px 10px}
-.tt-rgrid .num{font-size:24px}
+.tt-results{text-align:center;padding:4px 0 2px}
+.tt-results .big{font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:700;color:#f6ecff;line-height:1.05}
+.tt-results .biglab{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.tt-rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:11px 0 4px}
+.tt-rgrid .stat{padding:7px 10px}
+.tt-rgrid .num{font-size:21px}
+.tt-diag{margin-top:10px;text-align:left}
+.tt-diag h3{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);margin:0 0 5px;text-align:center}
+.tt-diag .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:5px}
+.tt-diag .rlab{font-size:12.5px;color:var(--muted);min-width:92px;text-align:right}
+.tt-chip{font-family:'JetBrains Mono',monospace;font-size:13px;color:#f6ecff;background:rgba(195,85,246,.14);
+ border:1px solid rgba(195,85,246,.45);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.tt-chip.slow{background:rgba(255,183,77,.1);border-color:rgba(255,183,77,.45)}
+.tt-diag .none{font-size:12.5px;color:var(--muted)}
+.tt-diag .empty{text-align:center;font-size:13.5px;color:var(--silver);margin:2px 0}
+body.tt-done .tt-progress{display:none}
+body.tt-done .tt-stats{display:none}
+body.tt-done .tt-results .big{font-size:36px}
+body.tt-done .tt-diag{margin-top:7px}
+body.tt-done .tt-stats .stat{padding:8px 14px}
+body.tt-done .tt-box{padding:16px 22px}
+body.tt-done .tt-actions{margin-top:12px}
 #ttInput{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
 @media(max-width:640px){
  .tt-controls{margin-bottom:10px}.tt-durs{flex-wrap:nowrap;overflow-x:auto}
@@ -410,10 +426,90 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
  .tt-view{height:84px}
  .tt-box{padding:14px 16px}
  .tt-actions{margin-top:12px}
- .tt-results .big{font-size:48px}
- .tt-rgrid{grid-template-columns:repeat(2,1fr)}
+ .tt-results .big{font-size:36px}
+ .tt-rgrid{grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 2px}
+ .tt-rgrid .stat{padding:6px 4px}.tt-rgrid .num{font-size:17px}.tt-rgrid .lab{font-size:10px}
+ .tt-diag{margin-top:8px}.tt-diag .rlab{min-width:0;text-align:right}
+ .tt-chip{font-size:11.5px;padding:3px 8px}
+ body.tt-done .tt-stats,body.tt-done .tt-progress{display:none}
+ body.tt-done .tt-box{padding:12px 14px}
+ body.tt-done .disclaimer{display:none}
+ body.tt-done #ttRSum{display:none}
+ body.tt-done .tt-results .big{font-size:30px}
+ body.tt-done .tt-graph svg{height:34px}
+ body.tt-done .tt-graph{margin-top:5px}
+ body.tt-done .tt-diag{margin-top:6px}
+ body.tt-done .tt-diag .row{margin-top:3px}
+ body.tt-done .tt-actions{margin-top:9px;flex-wrap:wrap;gap:7px}
+ body.tt-done .tt-actions .btn{padding:8px 12px;font-size:12.5px;white-space:nowrap}
+ body.tt-done .tt-actions .tt-hint{display:none}
 }
-@media(prefers-reduced-motion:reduce){.tt-caret{animation:none}.tt-text{transition:none}}
+.tt-drillabel{text-align:center;font-size:13.5px;color:var(--purple-soft);margin:-4px 0 12px}
+.tt-drillabel .tt-chip{margin:0 2px}
+.tt-graph{margin:8px auto 0;max-width:560px}
+.tt-graph .glab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+.tt-graph svg{display:block;width:100%;height:52px}
+.tt-delta{margin:9px auto 0;max-width:640px;font-size:13.5px;line-height:1.65;color:var(--silver);
+ background:rgba(195,85,246,.09);border:1px solid rgba(195,85,246,.35);border-radius:14px;padding:9px 14px}
+.tt-delta strong{color:#f6ecff}
+@media(max-width:640px){.tt-graph svg{height:42px}.tt-delta{font-size:12.5px;padding:7px 10px}
+ .tt-drillabel{font-size:12.5px;margin-bottom:9px}}
+.tt-sessioncmp{font-size:13px;color:var(--silver);margin:8px 0 0;line-height:1.55}
+.tt-sessioncmp strong{color:#f6ecff}
+.tt-clearbtn{font:inherit;font-size:12.5px;color:var(--purple-soft);background:none;border:none;
+ padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tt-clearbtn:hover{color:#fff}
+@media(max-width:640px){.tt-sessioncmp{font-size:12px;margin-top:6px}
+ body.tt-done .tt-clearbtn{display:none}}
+.tt-modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
+.tt-mode{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--silver);background:rgba(18,18,28,.65);
+ border:1px solid rgba(200,200,208,.22);border-radius:99px;padding:7px 14px;cursor:pointer;transition:all .18s}
+.tt-mode:hover{color:#fff;border-color:rgba(195,85,246,.6)}
+.tt-mode.on{background:rgba(195,85,246,.22);color:#fff;border-color:var(--purple)}
+.tt-source{font-size:12.5px;color:var(--muted);margin-left:auto}
+.tt-custom{margin:0 0 12px;text-align:left}
+.tt-custom textarea{width:100%;resize:vertical;min-height:64px;line-height:1.6;font-size:14.5px}
+.tt-custom .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.tt-custom .note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:7px}
+.tt-custom .msg{font-size:13px;color:#ffb74d}
+body.tt-done .tool-head .sub{display:none}
+body.tt-custom-open .tt-stats,body.tt-custom-open .tt-progress{display:none}
+@media(max-width:640px){body.tt-done .tt-modes,body.tt-done .tt-custom{display:none}}
+/* focus-fade: chrome dims while typing, returns on finish/blur/Esc/hover */
+.topnav-bar,.tool-head,footer,.tt-controls,.tt-modes,.disclaimer{transition:opacity .45s ease}
+body.tt-typing .topnav-bar,body.tt-typing .tool-head,body.tt-typing footer,
+body.tt-typing .tt-controls,body.tt-typing .tt-modes,body.tt-typing .disclaimer{opacity:.18}
+body.tt-typing.tt-peek .topnav-bar,body.tt-typing.tt-peek .tool-head,body.tt-typing.tt-peek footer,
+body.tt-typing.tt-peek .tt-controls,body.tt-typing.tt-peek .tt-modes,body.tt-typing.tt-peek .disclaimer{opacity:1}
+@media(max-width:640px){.tt-modes{margin-bottom:9px;gap:6px}.tt-mode{padding:6px 11px;font-size:12px}
+ .tt-source{margin-left:0;width:100%}.tt-custom textarea{min-height:56px}}
+
+/* Arabic/Egyptian RTL mode (Milestone 5). Per-character spans carry ZWJ
+   joiners (see render) so Arabic letters keep their connected forms while
+   still coloring individually; letter-spacing must stay 0 or the joining
+   strokes visibly separate. */
+body.tt-lang-ar .tt-controls,body.tt-lang-ar .tt-modes,body.tt-lang-ar .tt-stats,
+body.tt-lang-ar .tt-actions,body.tt-lang-ar .tt-results,body.tt-lang-ar .tt-custom,
+body.tt-lang-ar .disclaimer,body.tt-lang-ar .tt-drillabel,
+body.tt-lang-ar .tt-progress{direction:rtl}
+body.tt-lang-ar .tt-text{direction:rtl;text-align:right;letter-spacing:0;
+ font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Geeza Pro',sans-serif;
+ font-size:25px;line-height:48px}
+body.tt-lang-ar .tt-text .w{unicode-bidi:isolate}
+body.tt-lang-ar .tt-text .w.num{direction:ltr;unicode-bidi:isolate}
+body.tt-lang-ar .tt-chip{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif;
+ unicode-bidi:isolate}
+body.tt-lang-ar .tt-diag{direction:rtl;text-align:right}
+body.tt-lang-ar .tt-diag .rlab{text-align:left}
+body.tt-lang-ar .tt-source{margin-left:0;margin-right:auto}
+body.tt-lang-ar .tt-custom textarea{direction:rtl;text-align:right}
+body.tt-lang-ar .tt-graph{direction:ltr}
+@media(max-width:640px){body.tt-lang-ar .tt-text{font-size:21px;line-height:42px}
+ .tt-source{margin-left:auto;width:auto}}
+@media(prefers-reduced-motion:reduce){.tt-caret{animation:none}.tt-text{transition:none}
+ .topnav-bar,.tool-head,footer,.tt-controls,.tt-modes,.disclaimer{transition:none}
+ body.tt-typing .topnav-bar,body.tt-typing .tool-head,body.tt-typing footer,
+ body.tt-typing .tt-controls,body.tt-typing .tt-modes,body.tt-typing .disclaimer{opacity:1}}
 </style>
 </head>
 <body class="tool-page">
@@ -435,12 +531,31 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 </div>
 <span class="tt-hint" id="ttState">Click the text and start typing.</span>
 </div>
+<div class="tt-modes">
+<button type="button" class="tt-mode on" id="ttLangEn" aria-pressed="true">English</button>
+<button type="button" class="tt-mode" id="ttLangAr" aria-pressed="false" lang="ar">العربية</button>
+<button type="button" class="tt-mode" id="ttNumToggle" aria-pressed="false">Numbers</button>
+<button type="button" class="tt-mode" id="ttPunctToggle" aria-pressed="false">Punctuation</button>
+<button type="button" class="tt-mode" id="ttCustomBtn" aria-expanded="false">Custom text</button>
+<span class="tt-source" id="ttSource">Generated text</span>
+</div>
+<div class="tt-custom" id="ttCustom" hidden>
+<textarea id="ttCustomInput" maxlength="2000" rows="3" placeholder="Paste or type your own text here (up to 2,000 characters). It stays in this tab only and is never stored or sent anywhere." aria-label="Your custom typing text"></textarea>
+<div class="row">
+<button type="button" class="btn primary small" id="ttCustomUse">Use this text</button>
+<button type="button" class="btn ghost small" id="ttCustomClear" hidden>Use generated text</button>
+<span class="tt-hint" id="ttCustomCount">0 / 2,000 characters</span>
+<span class="msg" id="ttCustomMsg" role="status"></span>
+</div>
+<p class="note" id="ttCustomNote">Line breaks and extra spaces become single spaces, and very long words are split so they fit. The test ends when the time runs out or when you finish the text, whichever comes first.</p>
+</div>
+<div class="tt-drillabel" id="ttDrillLabel" hidden></div>
 <div class="tt-stats">
-<div class="stat"><div class="num" id="ttTime">30</div><div class="lab">Seconds left</div></div>
-<div class="stat"><div class="num" id="ttWpm">0</div><div class="lab">Words per minute</div></div>
-<div class="stat"><div class="num" id="ttAcc">100%</div><div class="lab">Accuracy</div></div>
-<div class="stat"><div class="num" id="ttOk">0</div><div class="lab">Correct characters</div></div>
-<div class="stat"><div class="num" id="ttBad">0</div><div class="lab">Incorrect characters</div></div>
+<div class="stat"><div class="num" id="ttTime">30</div><div class="lab" id="ttTimeLab">Seconds left</div></div>
+<div class="stat"><div class="num" id="ttWpm">0</div><div class="lab" id="ttWpmLab">Words per minute</div></div>
+<div class="stat"><div class="num" id="ttAcc">100%</div><div class="lab" id="ttAccLab">Accuracy</div></div>
+<div class="stat"><div class="num" id="ttOk">0</div><div class="lab" id="ttOkLab">Correct characters</div></div>
+<div class="stat"><div class="num" id="ttBad">0</div><div class="lab" id="ttBadLab">Incorrect characters</div></div>
 </div>
 <div class="tt-progress" aria-hidden="true"><i id="ttBar"></i></div>
 <div class="tt-box" id="ttBox" tabindex="0" role="textbox" aria-label="Typing test text. Click and type the words shown.">
@@ -448,22 +563,32 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 <div class="tt-view" id="ttView"><div class="tt-text" id="ttText"></div><div class="tt-caret" id="ttCaret"></div></div>
 <div class="tt-overlay" id="ttOverlay" hidden>Click here to keep typing.<br><span style="font-weight:400;font-size:14px;color:var(--silver)">Your test is paused exactly where you left it.</span></div>
 <div class="tt-results" id="ttResults" hidden>
-<div class="big"><span id="ttRWpm">0</span></div><div class="biglab">Words per minute</div>
+<div class="big"><span id="ttRWpm">0</span></div><div class="biglab" id="ttBigLab">Words per minute</div>
 <div class="tt-rgrid">
-<div class="stat"><div class="num" id="ttRAcc">0%</div><div class="lab">Accuracy</div></div>
-<div class="stat"><div class="num" id="ttROk">0</div><div class="lab">Correct characters</div></div>
-<div class="stat"><div class="num" id="ttRBad">0</div><div class="lab">Incorrect characters</div></div>
-<div class="stat"><div class="num" id="ttRCons">—</div><div class="lab">Consistency</div></div>
+<div class="stat"><div class="num" id="ttRAcc">0%</div><div class="lab" id="ttRAccLab">Accuracy</div></div>
+<div class="stat"><div class="num" id="ttRTrue">0%</div><div class="lab" id="ttRTrueLab">True accuracy</div></div>
+<div class="stat"><div class="num" id="ttRTypos">0</div><div class="lab" id="ttRTyposLab">Typos</div></div>
+<div class="stat"><div class="num" id="ttROk">0</div><div class="lab" id="ttROkLab">Correct characters</div></div>
+<div class="stat"><div class="num" id="ttRBad">0</div><div class="lab" id="ttRBadLab">Incorrect characters</div></div>
+<div class="stat"><div class="num" id="ttRCons">—</div><div class="lab" id="ttRConsLab">Consistency</div></div>
 </div>
+<div class="tt-graph" id="ttGraph" hidden></div>
+<div class="tt-delta" id="ttDelta" hidden></div>
+<div class="tt-diag" id="ttDiag" aria-label="Measured weak patterns from this test"></div>
+<p class="tt-sessioncmp" id="ttSessionCmp" hidden></p>
 <p class="tt-hint" id="ttRSum"></p>
 </div>
 </div>
 <div class="tt-actions">
+<button type="button" class="btn primary small" id="ttDrill" hidden>Practice these patterns</button>
+<button type="button" class="btn primary small" id="ttRetest" hidden>Retest</button>
 <button type="button" class="btn primary small" id="ttRestart">Restart</button>
+<button type="button" class="btn ghost small" id="ttExit" hidden>Exit practice</button>
 <button type="button" class="btn ghost small" id="ttNew">New text</button>
-<span class="tt-hint">Shortcut: Tab then Enter restarts. Esc resets.</span>
+<button type="button" class="btn ghost small" id="ttGen" hidden>Use generated text</button>
+<span class="tt-hint" id="ttShortcut">Shortcut: Tab then Enter restarts. Esc resets.</span>
 </div>
-<p class="disclaimer">The test runs in this tab. Your typing is never uploaded, saved or tracked.</p>
+<p class="disclaimer"><span id="ttSessionBar">Progress is kept only for this browser session and clears when it ends. Your typing is never uploaded or tracked.</span> <button type="button" class="tt-clearbtn" id="ttClearSession" hidden>Clear session progress</button></p>
 </section></main>
 <footer><svg class="flogo" viewBox="726 392 690 432" aria-hidden="true"><path d="M 953 757 L 948 765 L 948 798 L 950 803 L 957 808 L 992 808 L 997 806 L 1001 801 L 1002 771 L 999 759 L 992 755 L 958 755 Z M 958 761 L 992 761 L 995 764 L 996 797 L 992 802 L 958 802 L 955 800 L 954 766 Z M 820 669 L 818 676 L 818 705 L 819 710 L 823 715 L 827 717 L 866 717 L 871 714 L 873 711 L 873 672 L 867 664 L 828 663 Z M 829 669 L 863 669 L 867 672 L 867 707 L 863 711 L 830 712 L 825 708 L 825 673 Z M 757 576 L 752 584 L 752 623 L 754 628 L 759 633 L 765 635 L 800 635 L 807 632 L 812 624 L 812 585 L 810 579 L 803 574 L 794 573 L 768 573 Z M 763 580 L 798 579 L 805 583 L 806 624 L 802 628 L 765 629 L 759 625 L 758 586 Z M 879 570 L 874 575 L 871 581 L 871 635 L 874 642 L 880 647 L 888 649 L 934 649 L 943 646 L 949 639 L 950 635 L 950 580 L 947 574 L 938 568 L 883 568 Z M 882 576 L 886 574 L 936 574 L 943 579 L 944 635 L 939 641 L 932 643 L 887 643 L 879 638 L 877 635 L 877 583 Z M 823 500 L 818 508 L 818 542 L 820 547 L 824 551 L 830 553 L 863 553 L 868 551 L 874 543 L 873 507 L 870 501 L 865 498 L 827 498 Z M 828 504 L 864 504 L 867 507 L 867 543 L 865 546 L 829 547 L 825 544 L 825 507 Z M 1066 408 L 1055 411 L 1050 414 L 1042 422 L 1036 433 L 1034 441 L 1033 464 L 1034 536 L 1032 540 L 1011 540 L 1009 538 L 1009 507 L 1007 500 L 1002 495 L 995 493 L 967 494 L 966 478 L 961 468 L 957 466 L 924 466 L 918 470 L 916 474 L 916 506 L 918 510 L 923 514 L 948 516 L 949 547 L 954 554 L 962 557 L 993 557 L 994 581 L 996 590 L 1002 598 L 1008 601 L 1075 602 L 1083 599 L 1090 589 L 1091 528 L 1098 519 L 1105 517 L 1120 522 L 1232 575 L 1256 585 L 1267 591 L 1273 600 L 1272 609 L 1264 617 L 1107 689 L 1100 689 L 1096 687 L 1091 680 L 1089 628 L 1087 623 L 1082 618 L 1075 615 L 1006 617 L 998 623 L 995 630 L 995 650 L 993 660 L 955 661 L 949 669 L 948 697 L 924 699 L 918 704 L 916 710 L 916 738 L 918 744 L 928 749 L 955 749 L 961 747 L 965 742 L 966 723 L 968 721 L 999 721 L 1002 720 L 1008 714 L 1009 687 L 1011 676 L 1034 676 L 1036 706 L 1036 775 L 1038 781 L 1045 793 L 1056 801 L 1066 804 L 1079 804 L 1092 800 L 1372 638 L 1380 632 L 1387 622 L 1390 612 L 1390 598 L 1389 593 L 1384 584 L 1376 576 L 1100 418 L 1083 410 Z M 1068 414 L 1079 415 L 1091 420 L 1182 473 L 1351 568 L 1374 582 L 1378 586 L 1384 597 L 1383 616 L 1376 627 L 1367 634 L 1094 792 L 1079 798 L 1066 798 L 1056 794 L 1048 787 L 1043 778 L 1041 767 L 1041 672 L 1039 670 L 1004 670 L 1004 706 L 1002 712 L 995 716 L 961 716 L 960 739 L 954 743 L 928 743 L 922 739 L 923 708 L 926 705 L 931 704 L 948 705 L 954 703 L 954 673 L 958 667 L 1000 665 L 1000 634 L 1002 628 L 1010 622 L 1076 621 L 1083 628 L 1084 636 L 1084 675 L 1086 684 L 1096 694 L 1109 695 L 1266 623 L 1272 619 L 1279 608 L 1279 599 L 1276 592 L 1266 583 L 1111 512 L 1098 512 L 1094 514 L 1086 524 L 1085 584 L 1083 590 L 1079 594 L 1075 596 L 1040 596 L 1007 594 L 1002 589 L 1000 584 L 1000 552 L 962 551 L 957 548 L 954 542 L 954 509 L 926 509 L 922 505 L 922 475 L 925 472 L 955 472 L 959 475 L 960 478 L 961 499 L 996 499 L 1001 502 L 1003 507 L 1004 546 L 1038 545 L 1040 536 L 1040 442 L 1042 434 L 1046 427 L 1054 419 L 1062 415 Z M 952 410 L 948 416 L 949 456 L 956 461 L 997 460 L 1002 452 L 1002 417 L 999 411 L 994 408 L 956 408 Z M 957 414 L 991 413 L 995 416 L 996 452 L 993 455 L 958 455 L 955 453 L 954 418 Z" fill="#c355f6"/></svg><div><strong>Elsherbiny Tools</strong> · Free browser tools · No sign-up · Built by Mohamed Elsherbiny</div>
 <div>Test preview.</div></footer><div class="fade-dark" aria-hidden="true"></div>
@@ -472,18 +597,37 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 <div class="modal-head"><svg class="logo-art" viewBox="726 392 690 432" aria-hidden="true"><path d="M 953 757 L 948 765 L 948 798 L 950 803 L 957 808 L 992 808 L 997 806 L 1001 801 L 1002 771 L 999 759 L 992 755 L 958 755 Z M 958 761 L 992 761 L 995 764 L 996 797 L 992 802 L 958 802 L 955 800 L 954 766 Z M 820 669 L 818 676 L 818 705 L 819 710 L 823 715 L 827 717 L 866 717 L 871 714 L 873 711 L 873 672 L 867 664 L 828 663 Z M 829 669 L 863 669 L 867 672 L 867 707 L 863 711 L 830 712 L 825 708 L 825 673 Z M 757 576 L 752 584 L 752 623 L 754 628 L 759 633 L 765 635 L 800 635 L 807 632 L 812 624 L 812 585 L 810 579 L 803 574 L 794 573 L 768 573 Z M 763 580 L 798 579 L 805 583 L 806 624 L 802 628 L 765 629 L 759 625 L 758 586 Z M 879 570 L 874 575 L 871 581 L 871 635 L 874 642 L 880 647 L 888 649 L 934 649 L 943 646 L 949 639 L 950 635 L 950 580 L 947 574 L 938 568 L 883 568 Z M 882 576 L 886 574 L 936 574 L 943 579 L 944 635 L 939 641 L 932 643 L 887 643 L 879 638 L 877 635 L 877 583 Z M 823 500 L 818 508 L 818 542 L 820 547 L 824 551 L 830 553 L 863 553 L 868 551 L 874 543 L 873 507 L 870 501 L 865 498 L 827 498 Z M 828 504 L 864 504 L 867 507 L 867 543 L 865 546 L 829 547 L 825 544 L 825 507 Z M 1066 408 L 1055 411 L 1050 414 L 1042 422 L 1036 433 L 1034 441 L 1033 464 L 1034 536 L 1032 540 L 1011 540 L 1009 538 L 1009 507 L 1007 500 L 1002 495 L 995 493 L 967 494 L 966 478 L 961 468 L 957 466 L 924 466 L 918 470 L 916 474 L 916 506 L 918 510 L 923 514 L 948 516 L 949 547 L 954 554 L 962 557 L 993 557 L 994 581 L 996 590 L 1002 598 L 1008 601 L 1075 602 L 1083 599 L 1090 589 L 1091 528 L 1098 519 L 1105 517 L 1120 522 L 1232 575 L 1256 585 L 1267 591 L 1273 600 L 1272 609 L 1264 617 L 1107 689 L 1100 689 L 1096 687 L 1091 680 L 1089 628 L 1087 623 L 1082 618 L 1075 615 L 1006 617 L 998 623 L 995 630 L 995 650 L 993 660 L 955 661 L 949 669 L 948 697 L 924 699 L 918 704 L 916 710 L 916 738 L 918 744 L 928 749 L 955 749 L 961 747 L 965 742 L 966 723 L 968 721 L 999 721 L 1002 720 L 1008 714 L 1009 687 L 1011 676 L 1034 676 L 1036 706 L 1036 775 L 1038 781 L 1045 793 L 1056 801 L 1066 804 L 1079 804 L 1092 800 L 1372 638 L 1380 632 L 1387 622 L 1390 612 L 1390 598 L 1389 593 L 1384 584 L 1376 576 L 1100 418 L 1083 410 Z M 1068 414 L 1079 415 L 1091 420 L 1182 473 L 1351 568 L 1374 582 L 1378 586 L 1384 597 L 1383 616 L 1376 627 L 1367 634 L 1094 792 L 1079 798 L 1066 798 L 1056 794 L 1048 787 L 1043 778 L 1041 767 L 1041 672 L 1039 670 L 1004 670 L 1004 706 L 1002 712 L 995 716 L 961 716 L 960 739 L 954 743 L 928 743 L 922 739 L 923 708 L 926 705 L 931 704 L 948 705 L 954 703 L 954 673 L 958 667 L 1000 665 L 1000 634 L 1002 628 L 1010 622 L 1076 621 L 1083 628 L 1084 636 L 1084 675 L 1086 684 L 1096 694 L 1109 695 L 1266 623 L 1272 619 L 1279 608 L 1279 599 L 1276 592 L 1266 583 L 1111 512 L 1098 512 L 1094 514 L 1086 524 L 1085 584 L 1083 590 L 1079 594 L 1075 596 L 1040 596 L 1007 594 L 1002 589 L 1000 584 L 1000 552 L 962 551 L 957 548 L 954 542 L 954 509 L 926 509 L 922 505 L 922 475 L 925 472 L 955 472 L 959 475 L 960 478 L 961 499 L 996 499 L 1001 502 L 1003 507 L 1004 546 L 1038 545 L 1040 536 L 1040 442 L 1042 434 L 1046 427 L 1054 419 L 1062 415 Z M 952 410 L 948 416 L 949 456 L 956 461 L 997 460 L 1002 452 L 1002 417 L 999 411 L 994 408 L 956 408 Z M 957 414 L 991 413 L 995 416 L 996 452 L 993 455 L 958 455 L 955 453 L 954 418 Z" fill="#c355f6"/></svg><div><h2 id="faqModal-title">How to use the Typing Speed Test</h2><div class="byline">by Mohamed Elsherbiny</div></div>
 <button type="button" class="modal-close" data-close-modal aria-label="Close and return to the page">✕</button></div>
 <div class="modal-body"><h3>How to use the Typing Speed Test</h3>
-<p>Pick a duration, click the text, and start typing. The countdown begins with your first character, not before. Correct characters light up, mistakes turn red, and the caret shows where you are. When the time runs out, your result appears in the same box: words per minute, accuracy, correct and incorrect characters, and how steady your pace was.</p>
+<p>Pick a duration, click the text, and start typing. The countdown begins with your first character, not before. Correct characters light up, mistakes turn red, and the caret shows where you are. When the time runs out, your result appears in the same box: words per minute, accuracy, true accuracy, typos, correct and incorrect characters, how steady your pace was, and the weak keys and pairs measured from that test.</p>
 <p><strong>Restart</strong> runs the same text again so you can compare honestly. <strong>New text</strong> loads a different paragraph. Switching duration resets the test. Keyboard shortcut: press Tab then Enter to restart, or Esc to reset.</p>
 <h3>How is words per minute worked out?</h3>
 <p>One word counts as five correct characters, including spaces. Your speed is (correct characters ÷ 5) ÷ minutes typed. Only characters that are correct at the end count toward speed, so fixing a mistake with backspace helps your score, exactly like real typing.</p>
 <p class="q">How is accuracy worked out?</p>
-<p>Accuracy is correct keystrokes divided by all keystrokes. Every wrong key lowers it, even if you fix it afterwards, because it measures how cleanly you typed, not only where you ended.</p>
+<p>Accuracy is the share of characters that are correct at the end, out of the characters you typed. Fixing a mistake with backspace improves it, because it measures where you ended.</p>
+<p class="q">What is true accuracy, and what counts as a typo?</p>
+<p>True accuracy is correct keystrokes divided by all character keystrokes, including mistakes you later fixed. A typo is any wrong character keystroke, corrected or not, and every typo lowers true accuracy even after you fix it. Backspace itself is not counted as a character keystroke. True accuracy measures how cleanly you typed, not only where you ended.</p>
+<p class="q">What are the weak keys and pairs on the results screen?</p>
+<p>They are measured from this test only, in this tab: the keys you mistyped most, the two-character pairs where mistakes happened, and the pairs where your fingers slowed down most between keys. Only the measured counts are kept, and only for this browser session (see below); the text you typed is never stored or sent anywhere. Short tests may not have enough typing to measure patterns honestly, so the result says so instead of guessing.</p>
+<p class="q">What is "Practice these patterns"?</p>
+<p>When a test measures weak keys or pairs, one click builds a short practice text from real English words that contain those patterns often, so your fingers repeat exactly what went wrong. After the practice you can retest at the same duration on the same text and see the measured difference in speed, true accuracy, typos, and errors on the targeted patterns. One retest is a measurement, not a guarantee: scores move up and down between runs, and only repeated practice makes a pattern stick. The measured difference is kept only for this browser session, as explained below.</p>
+<p class="q">What does the small graph on the results screen show?</p>
+<p>Your speed in each second of the test, worked out from correct keystrokes in that second. It shows whether your pace was steady, faded, or sped up. Very short tests do not have enough seconds for an honest graph, so it stays hidden then.</p>
 <p class="q">What happens if I click away or open this help?</p>
 <p>The test pauses exactly where it is and resumes when you click back into the text. Opening this help does not lose your place, your settings, or your progress.</p>
 <p class="q">Can I paste the text?</p>
-<p>No. Pasting is blocked, because the test measures your fingers, not your clipboard.</p>
+<p>Not into the test itself, because the test measures your fingers, not your clipboard. Pasting into the Custom text box is fine — that is how you bring your own text in.</p>
+<p class="q">What do Numbers and Punctuation do?</p>
+<p>They mix numbers and punctuation into the generated text, each on its own switch, so you can practise the keys plain words never touch. Weak keys and pairs on the results screen include digits and punctuation, and practice text includes them too. Your switch choices are kept only for this browser session, like the rest of the progress below.</p>
+<p class="q">Can I type my own text?</p>
+<p>Yes. Choose <strong>Custom text</strong>, paste or type up to 2,000 characters, and the test runs on your words. Line breaks and extra spaces become single spaces, and very long words are split so they fit the line. The test ends when the time runs out or when you finish the text, whichever comes first. Your custom text is held only in this tab's memory: it is never stored in the session summary, never sent anywhere, and it is gone when you close or reload the tab. Only the measured numbers (speed, accuracy, typos, weak-pattern counts) join the session summary, exactly like a generated test. <strong>Use generated text</strong> switches back and discards your text.</p>
+<p class="q">Why does the page fade while I type?</p>
+<p>To keep your eyes on the text, the menus and controls dim while a test is running. They come back when the test finishes, when you click away, when you press Escape, or when you move the mouse over them. If your system asks for reduced motion, the fade is switched off.</p>
+<p class="q">What progress is kept, and for how long?</p>
+<p>To let you compare tests while you practice, this page keeps a small session summary on your device: each test's speed, accuracy, true accuracy, typo count, duration and measured weak-pattern counts, plus practice differences and your chosen duration and Numbers/Punctuation switches. It survives refreshing the page, visiting another tool, and closing and reopening this tab, but only within the same browser session. When the browser session ends and you come back, it starts clean. There are no records, streaks or history, and nothing is kept between browser sessions on purpose.</p>
+<p>How it works, plainly: a session cookie with a fixed value (the same for everyone, containing no identifier and none of your progress) tells the page whether this is still the same browser session. The summary itself is held in a temporary cache in your browser and is never sent anywhere. The text you type is never stored in that cache and never leaves this page. One honest limitation: after you close the browser, the cached summary physically remains in the browser's local storage on your device until your next visit to Elsherbiny Tools detects the new session and deletes it, because no web page can run code after the browser has closed. You can delete it yourself at any time with "Clear session progress" under the test, or by clearing site data in your browser. If your browser blocks cookies, the summary falls back to this tab only: it survives a refresh, but closing the tab loses it.</p>
+<p class="q">Can I type in Arabic?</p>
+<p>Yes. Choose <strong>العربية</strong> next to the other switches and the test, results, weak-pattern measurement, practice text and retest comparison all run in Arabic, right to left, with Egyptian and widely understood Arabic words. The letters stay joined as they should while you type. There is no tashkeel (diacritics) in the generated text, and matching is strict: ة and ه are different keys, and ي and ى are different keys, exactly as they are on the keyboard — the test never silently treats them as the same. Numbers, when the Numbers switch is on, use Western digits (0-9) kept in the correct order inside the Arabic text, and punctuation uses Arabic marks (، ؟) where they are natural. Speed is worked out the same way: (correct characters ÷ 5) ÷ minutes. Your language choice is kept only for this browser session, like the other switches. Custom text works in Arabic too, with the same memory-only privacy.</p>
 <p class="q">Is my typing sent anywhere?</p>
-<p>No. The whole test runs in this page, on your device. Nothing is uploaded, saved or tracked, and closing the tab removes everything.</p></div>
+<p>No. The whole test runs in this page, on your device. Nothing you type is uploaded or tracked, and the session summary described above never leaves your browser.</p></div>
 <div class="modal-foot"><button type="button" class="btn primary small" data-close-modal>Back to the page</button></div>
 </div></div>
 <script>
@@ -547,31 +691,235 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 /* Typing Speed Test: 100% client-side. Nothing typed leaves this page. */
 (function(){
  var $=function(id){return document.getElementById(id)};
- var TEXTS=[
- "Good tools respect your time. They open fast, do one job properly, and never ask for an account before they help you. A small page that loads in a second and works on a locked work laptop is worth more than a heavy app that wants your email, your password, and your patience before it does anything at all.",
- "The morning train was late again, so Sara bought coffee, opened her notebook, and wrote down three things she wanted to finish before noon. By the time the train arrived, the list was done, the coffee was gone, and the day already felt shorter than it really was. Small plans, kept early, beat big plans made late.",
- "Typing well is not about hitting every key as hard as you can. It is about rhythm. Your fingers learn where the letters live, your eyes stay a word or two ahead, and the mistakes get rarer because you stopped rushing. Speed follows accuracy, almost every time, if you give it a few honest minutes a day.",
- "When the workshop closed for the night, Omar counted the tools twice, locked the drawer, and left a note for the morning shift. The note said only this: the blue machine hums when it is cold, so let it warm up before you judge it. Good notes are short, clear, and written for the person who reads them tired.",
- "A garden teaches patience in a way no book can. You plant the seed, you water the soil, and then you wait while nothing seems to happen. Weeks later, green lines appear in neat rows, and you understand that most of the work was invisible. Care, repeated quietly, is still work, even when nobody is watching it happen.",
- "The old lighthouse keeper kept a log for forty years. Wind, waves, ships, and the price of bread, all in the same careful hand. When the light was automated, he handed over the final book and said the sea does not care who watches it, but people sleep better knowing that somebody does. Then he went home for tea."
- ];
+
+ /* ---- Session-scoped progress (Milestone 3, finalized blueprint) ----
+    Zero persistent user data: aggregates only, kept only while this browser
+    session is active. A static-value session cookie (no Expires/Max-Age, so
+    the browser deletes it when the session ends) gates a temporary cache.
+    Cookie Path is the hub prefix derived from the current page's directory:
+    /elsherbiny-tools/ when deployed, the equivalent prefix locally. The hub
+    shell on sibling pages only checks presence and never sets the cookie.
+    Secure is added on https (production); omitted on local http so the
+    mechanism can be tested locally. No identifier, no progress in the cookie,
+    nothing transmitted by this code. */
+ var SKEY='et-typing-session-v1',CNAME='et_session',GAP_MS=12*60*60*1000;
+ var hubPath=location.pathname.replace(/[^/]*$/,'')||'/';
+ function cookiePresent(){return new RegExp('(?:^|; )'+CNAME+'=1(?:;|$)').test(document.cookie);}
+ function setSessionCookie(){
+   document.cookie=CNAME+'=1; Path='+hubPath+'; SameSite=Lax'+
+     (location.protocol==='https:'?'; Secure':'');}
+ function deleteSessionCookie(){
+   document.cookie=CNAME+'=; Path='+hubPath+'; SameSite=Lax; Max-Age=0'+
+     (location.protocol==='https:'?'; Secure':'');}
+ function freshSession(){var now=Date.now();
+   return{v:1,createdAt:now,lastSeenAt:now,revision:0,
+     settings:{duration:30,numbers:false,punct:false,lang:'en'},tests:[],deltas:[]};}
+ function validSession(o){
+   return !!o&&o.v===1&&typeof o.createdAt==='number'&&
+     typeof o.lastSeenAt==='number'&&typeof o.revision==='number'&&
+     !!o.settings&&Array.isArray(o.tests)&&Array.isArray(o.deltas);}
+ var sess=freshSession(),sessFallback=false,sessRestored=false,lastComparison=null;
+ function sessStore(){return sessFallback?sessionStorage:localStorage;}
+ function readCache(store){
+   try{var raw=store.getItem(SKEY);if(!raw)return null;
+     var o=JSON.parse(raw);return validSession(o)?o:null;
+   }catch(e){return null;}}
+ function writeCache(){
+   sess.lastSeenAt=Date.now();
+   try{sessStore().setItem(SKEY,JSON.stringify(sess));}catch(e){}}
+ function initSession(){
+   var hadCookie=cookiePresent();
+   if(hadCookie){
+     var cached=readCache(localStorage);
+     if(cached&&Date.now()-cached.lastSeenAt<=GAP_MS){
+       sess=cached;sessRestored=cached.tests.length>0||cached.deltas.length>0;
+     }else{
+       /* gap >12h, corrupt, or version mismatch: wipe, start clean */
+       try{localStorage.removeItem(SKEY);}catch(e){}
+       sess=freshSession();setSessionCookie();
+     }
+   }else{
+     /* New browser session: delete any residue BEFORE rendering, then set
+        the static session cookie. */
+     try{localStorage.removeItem(SKEY);}catch(e){}
+     sess=freshSession();setSessionCookie();
+     if(!cookiePresent()){
+       /* Cookies blocked: sessionStorage-only fallback (refresh-safe,
+          tab-close loses progress; disclosed in the FAQ). */
+       sessFallback=true;
+       var sc=readCache(sessionStorage);
+       if(sc&&Date.now()-sc.lastSeenAt<=GAP_MS){
+         sess=sc;sessRestored=sc.tests.length>0||sc.deltas.length>0;
+       }else{try{sessionStorage.removeItem(SKEY);}catch(e){}}
+     }
+   }
+ }
+ function ensureSessionCookie(){
+   if(!sessFallback&&!cookiePresent()){
+     setSessionCookie();
+     if(!cookiePresent())sessFallback=true; /* cookies became blocked */
+   }
+ }
+ var sessChannel=null;
+ try{if('BroadcastChannel' in window)sessChannel=new BroadcastChannel('et-typing-session');}catch(e){}
+ function broadcastSession(kind){
+   if(sessChannel){try{sessChannel.postMessage({kind:kind,revision:sess.revision});}catch(e){}}
+ }
+ function adoptStoredIfNewer(){
+   var stored=readCache(sessStore());
+   if(stored&&stored.revision>sess.revision){sess=stored;
+     var nl=sess.settings.lang==='ar'?'ar':'en';
+     if(nl!==lang){lang=nl;if(typeof applyLang==='function')applyLang();}
+     renderSessionBar();return true;}
+   return false;
+ }
+ if(sessChannel)sessChannel.onmessage=function(ev){
+   if(ev.data&&ev.data.kind==='clear'){
+     sess=freshSession();lastComparison=null;renderSessionBar();return;}
+   adoptStoredIfNewer();};
+ window.addEventListener('storage',function(ev){
+   if(ev.key!==SKEY)return;
+   if(ev.newValue===null){sess=freshSession();renderSessionBar();return;}
+   adoptStoredIfNewer();});
+ function saveSession(broadcast){
+   ensureSessionCookie();
+   sess.revision++;writeCache();
+   if(broadcast!==false)broadcastSession('update');
+   renderSessionBar();
+ }
+ function heartbeat(){
+   /* Only touch storage when a cache already exists; an idle visit with no
+      tests leaves no residue. Active sessions never reset. */
+   try{if(sessStore().getItem(SKEY)!==null)writeCache();}catch(e){}
+ }
+ setInterval(heartbeat,30000);
+ document.addEventListener('visibilitychange',function(){
+   if(document.visibilityState==='visible')heartbeat();});
+ function renderSessionBar(){
+   var bar=$('ttSessionBar'),btn=$('ttClearSession');
+   if(!bar||!btn)return;
+   var n=sess.tests.length;
+   if(n>0){
+     var last=sess.tests[n-1];
+     bar.textContent=T('This browser session: ','جلسة المتصفح هذه: ')+n+
+       T(n===1?' test':' tests',' اختبار')+
+       T(' · last ',' · الأخير ')+last.wpm+T(' wpm · progress clears when the browser session ends.',' كلمة/دقيقة · يُمسح التقدم عند انتهاء جلسة المتصفح.')+
+       (sessFallback?T(' Cookies are blocked, so this is kept in this tab only.',' ملفات تعريف الارتباط محظورة، لذا يُحفظ هذا في هذا التبويب فقط.'):'' );
+     btn.hidden=false;
+   }else if(sessFallback){
+     bar.textContent=T('Cookies are blocked, so progress is kept in this tab only and is lost when the tab closes.','ملفات تعريف الارتباط محظورة، لذا يُحفظ التقدم في هذا التبويب فقط ويضيع عند إغلاقه.');
+     btn.hidden=true;
+   }else{
+     bar.textContent=T('Progress is kept only for this browser session and clears when it ends. Your typing is never uploaded or tracked.','يُحفظ التقدم لجلسة المتصفح هذه فقط ويُمسح عند انتهائها. كتابتك لا تُرفع ولا تُتتبع أبدًا.');
+     btn.hidden=true;
+   }
+ }
+ function recordTestResult(s,d){
+   adoptStoredIfNewer(); /* never clobber another tab's newer session */
+   var prev=sess.tests.length?sess.tests[sess.tests.length-1]:null;
+     var entry={wpm:s.wpm,acc:s.acc,trueAcc:s.trueAcc,typos:s.typos,
+    duration:duration,lang:lang,mode:(textSource==='custom'?'custom':'generated'),
+     weak:d.weak.reduce(function(a,x){return a+x.n;},0),
+     mistyped:d.mistyped.reduce(function(a,x){return a+x.n;},0),
+     slow:d.slow.length};
+   sess.tests.push(entry);
+   if(sess.tests.length>20)sess.tests=sess.tests.slice(-20);
+   sess.settings.duration=duration;
+     lastComparison=prev?{prevWpm:prev.wpm,prevTrueAcc:prev.trueAcc,
+    prevTypos:prev.typos,prevDuration:prev.duration,prevMode:prev.mode,prevLang:prev.lang||'en',
+    duration:duration,mode:entry.mode,
+     wpm:s.wpm-prev.wpm,trueAcc:s.trueAcc-prev.trueAcc,
+     typos:s.typos-prev.typos,count:sess.tests.length}:null;
+   saveSession();
+   return lastComparison;
+ }
+ function recordDelta(delta){
+   adoptStoredIfNewer();
+   sess.deltas.push({wpm:delta.wpm,trueAcc:delta.trueAcc,typos:delta.typos,
+     targetErrors:delta.targetErrors});
+   if(sess.deltas.length>10)sess.deltas=sess.deltas.slice(-10);
+   saveSession();
+ }
+ function clearSessionProgress(){
+   try{localStorage.removeItem(SKEY);}catch(e){}
+   try{sessionStorage.removeItem(SKEY);}catch(e){}
+   deleteSessionCookie();
+     sess=freshSession();lastComparison=null;
+  optNumbers=false;optPunct=false;lang='en';applyLang();
+  if(textSource==='generated'){genText=generateText();reset();}updateModeUI();
+  var cmp=$('ttSessionCmp');if(cmp)cmp.hidden=true;
+   broadcastSession('clear');
+   renderSessionBar();
+ }
+ initSession();
  var box=$('ttBox'),input=$('ttInput'),textEl=$('ttText'),caret=$('ttCaret'),view=$('ttView'),
      overlay=$('ttOverlay'),results=$('ttResults'),stateEl=$('ttState');
  var duration=30,text='',chars=[],pos=0,started=false,finished=false,
-     startAt=0,elapsedBefore=0,raf=0,totalKeys=0,correctKeys=0,lastTextIdx=-1,
-     samples=[],lastSampleSec=-1,tabArmed=false,focused=false;
+     startAt=0,elapsedBefore=0,raf=0,totalKeys=0,correctKeys=0,
+     samples=[],lastSampleSec=-1,tabArmed=false,focused=false,
+     keyLog=[],mode='test',baseline=null,drillTargets=null,lastDelta=null,graphBuckets=[],
+     textSource='generated',customText='',genText='',optNumbers=false,optPunct=false,lang='en',composing=false; /* in-memory only: {t,pos,expected,typed,ok,corrected} + backspaces */
 
- function buildText(idx){
-   var parts=[],i=idx;
-   while(parts.join(' ').length<2600){parts.push(TEXTS[i%TEXTS.length]);i++;}
-   return parts.join(' ');
+ function T(en,ar){return lang==='ar'?ar:en;}
+ function randWord(){var pool=lang==='ar'?AR_WORDS:WORDS;
+   return pool[Math.floor(Math.random()*pool.length)];}
+ function numberToken(){
+   var r=Math.random();
+   if(r<0.45)return String(Math.floor(Math.random()*100));
+   if(r<0.7)return String(100+Math.floor(Math.random()*9900));
+   if(r<0.85)return String(1900+Math.floor(Math.random()*130)); /* year-like */
+   if(optPunct)return (Math.floor(Math.random()*100))+'.'+
+     String(10+Math.floor(Math.random()*90)); /* decimal */
+   return String(Math.floor(Math.random()*100000));
  }
+ var CONTRACTIONS=["don't","can't","won't","it's","that's","there's","we're","you're","they're","i've","we've","isn't","aren't","didn't","doesn't","couldn't","shouldn't","wouldn't","let's","here's"];
+ function generateText(){
+   if(lang==='ar')return generateTextAr();
+   /* Larger randomized pool: ~420 tokens from the built-in word list,
+      varied on every New text. Numbers/punctuation mix in only when
+      their switches are on; both off = plain lowercase words. */
+   var out=[],sentenceLeft=0;
+   for(var i=0;i<420;i++){
+     var tok;
+     if(optNumbers&&Math.random()<0.12){tok=numberToken();}
+     else if(optPunct&&Math.random()<0.03){
+       tok=CONTRACTIONS[Math.floor(Math.random()*CONTRACTIONS.length)];}
+     else{tok=randWord();
+       if(optPunct&&Math.random()<0.02)tok=tok+'-'+randWord();}
+     if(optPunct){
+       if(sentenceLeft<=0){ /* sentence start */
+         tok=tok.charAt(0).toUpperCase()+tok.slice(1);
+         sentenceLeft=6+Math.floor(Math.random()*9);
+       }
+       sentenceLeft--;
+       if(sentenceLeft<=0){
+         var end=Math.random();
+         tok+=end<0.8?'.':(end<0.9?'?':'!');
+       }else{
+         var mid=Math.random();
+         if(mid<0.08)tok+=',';
+         else if(mid<0.095)tok+=';';
+         else if(mid<0.105)tok+=':';
+       }
+     }
+     out.push(tok);
+   }
+   return out.join(' ');
+ }
+ function isArLetter(ch){return /[\u0621-\u064A\u066E-\u06D3]/.test(ch||'');}
  function render(){
    textEl.innerHTML='';
+   textEl.dir=lang==='ar'?'rtl':'ltr';
    var words=text.split(' '),ci=0;
    words.forEach(function(w,wi){
      var ws=document.createElement('span');ws.className='w';
-     for(var k=0;k<w.length;k++){var s=document.createElement('span');s.className='c';s.textContent=w[k];ws.appendChild(s);ci++;}
+     if(lang==='ar'&&/[0-9]/.test(w)){ws.className='w num';ws.dir='ltr';}
+     for(var k=0;k<w.length;k++){var s=document.createElement('span');s.className='c';
+       /* ZWJ joiners keep Arabic letters in their connected forms across
+          per-character spans, so coloring never breaks the joining. */
+       var pre=(lang==='ar'&&isArLetter(w[k])&&isArLetter(w[k-1]))?'\u200D':'';
+       var post=(lang==='ar'&&isArLetter(w[k])&&isArLetter(w[k+1]))?'\u200D':'';
+       s.textContent=pre+w[k]+post;ws.appendChild(s);ci++;}
      textEl.appendChild(ws);
      if(wi<words.length-1){var sp=document.createElement('span');sp.className='c sp';sp.textContent=' ';textEl.appendChild(sp);ci++;}
    });
@@ -585,17 +933,212 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
  }
  function stats(){
    var mins=elapsedMs()/60000,ok=correctNow();
-   return{wpm:mins>0.01?Math.round((ok/5)/mins):0,
-          acc:totalKeys?Math.round(correctKeys/totalKeys*100):100,ok:ok,bad:wrongNow()};
+   return{wpm:mins>0.002?Math.round((ok/5)/mins):0,
+          /* Accuracy: final-state characters. True accuracy: every character
+             keystroke, including typos later fixed with backspace. */
+          acc:pos?Math.round(ok/pos*100):100,
+          trueAcc:totalKeys?Math.round(correctKeys/totalKeys*100):100,
+          typos:totalKeys-correctKeys,ok:ok,bad:wrongNow()};
+ }
+ function median(a){var s=a.slice().sort(function(x,y){return x-y}),m=s.length>>1;
+   return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+ function diagnose(){
+   var out={enough:totalKeys>=30,weak:[],mistyped:[],slow:[]};
+   if(!out.enough)return out;
+   var weak={},mist={},lat={},allLat=[],prev=null,correctedBetween=false;
+   keyLog.forEach(function(e){
+     if(e.type==='backspace'){correctedBetween=true;return;}
+     if(!e.ok){
+       weak[e.expected]=(weak[e.expected]||0)+1;
+       if(e.pos>0){var bg=text[e.pos-1]+e.expected;mist[bg]=(mist[bg]||0)+1;}
+     }
+     if(prev&&!correctedBetween&&e.pos===prev.pos+1){
+       var d=e.t-prev.t;
+       if(d>=0&&d<=2000){ /* exclude pauses/blur gaps (t is pause-adjusted) */
+         var pair=text[prev.pos]+text[e.pos];
+         (lat[pair]=lat[pair]||[]).push(d);allLat.push(d);
+       }
+     }
+     prev=e;correctedBetween=false;
+   });
+   function top(map){return Object.keys(map).map(function(k){return{k:k,n:map[k]};})
+     .sort(function(a,b){return b.n-a.n||(a.k<b.k?-1:1);}).slice(0,5);}
+   out.weak=top(weak);out.mistyped=top(mist);
+   if(allLat.length>=10){
+     var overall=median(allLat);
+     out.slow=Object.keys(lat).filter(function(k){return lat[k].length>=2;})
+       .map(function(k){return{k:k,ms:Math.round(median(lat[k])),n:lat[k].length};})
+       .filter(function(x){return x.ms>=300&&x.ms>=1.6*overall;})
+       .sort(function(a,b){return b.ms-a.ms;}).slice(0,5);
+   }
+   return out;
+ }
+ function showChar(c){return c===' '?'␣':c;}
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function chipRow(label,items,slow){
+   var h='<div class="row"><span class="rlab">'+label+'</span>';
+   if(!items.length)return h+'<span class="none">'+T('None detected','لا يوجد')+'</span></div>';
+   items.forEach(function(x){
+     var shown=x.k.split('').map(showChar).join('');
+     h+='<span class="tt-chip'+(slow?' slow':'')+'">'+esc(shown)+
+        (slow?' · '+x.ms+T('ms',' مللي'):' ×'+x.n)+'</span>';
+   });
+   return h+'</div>';
+ }
+ var WORDS=('the of and a to in is you that it he was for on are as with his they i at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run teacher letter better father center morning listen table travel morning window letter summer winter people little follow change answer question sentence through thought example together picture problem remember complete sentence certain general surface produce pattern practice control measure result letter pattern typing finger rhythm accuracy steady mistake correct improve gentle quiet morning garden market silver purple travel window bottle candle hammer needle pocket rabbit turtle valley yellow zephyr quartz jungle velvet wizard oxygen puzzle breeze frozen galaxy harbor island jacket kettle ladder magnet nectar orchard pepper quiver rocket saddle timber umbrella violet walnut xenon yellow zipper anchor beacon cinder dagger ember falcon goblet harbor ivory jasper kitten lantern marble napkin opal pebble quilt ribbon saffron topaz urchin velvet willow yarn zealot almond basket copper dolphin engine feather granite horizon inkwell juniper koala lemon meadow nutmeg ocean palace quarry raven sunset tulip urban voyage wisdom youthful zenith autumn breeze canyon desert eagle forest glacier harvest icicle jungle kingdom lagoon meadow nectar oasis prairie quartz river summit tundra umbra valley whisper xylem yellow zephyr letter better little bottle settle kettle middle puddle riddle saddle struggle trouble bubble double gentle simple temple sample example people purple circle article vehicle obstacle bicycle miracle spectacle particle obstacle'+' '+
+ 'about above across act action active actual add afraid after again age agency agent agree ahead air album allow almost alone along already also alter always amount analysis ancient anger angle animal announce annual another answer any apart apple apply approach april area argue arise arm army around arrive arrow article artist ask asleep aspect assess asset assign assist assume assure attach attack attempt attend attract audience author autumn average avoid awake award aware awful baby back badge balance ball band bank bar bare bargain barn base basic basket battle bay beach beam bear beat beauty become bed bee beef before begin behave behind belief bell belong below belt bench bend benefit beside best bet better beyond bicycle bid big bill bird birth bit bite black blade blame blank blast bleed bless blind block blood blow blue board boat body boil bold bolt bomb bond bone book boost border borrow boss bother bottle bottom bounce box brain branch brave bread break breath breeze brick bridge brief bright bring broad broken brother brown brush bubble budget build bullet bundle burden burn burst bury bus bush business busy butter button buyer cable cage cake calculate calm camera camp campaign campus cancel cancer candle canvas capable capital captain capture carbon card care career carpet carry cart case cash cast castle casual catch cattle cause cease ceiling celebrate cell center century certain chain chair chalk chance change channel chapter charge chart chase cheap check cheese chemical chest chicken chief child choice choose church circle citizen civil claim class classic clean clear clerk clever click client climate climb clock close cloth cloud coach coast code coffee coin cold collapse colleague collect college color column combat come comfort comic command comment common company compare compete complete complex compose computer concept concern concert condition conduct conference confidence confirm conflict connect consent consist constant consult contact contain content contest context control convert cook cool cope copy core corn correct cost cotton couch count county couple course court cousin cover crack craft crash crazy cream create credit creek crew crime crisis critic crop cross crowd crucial cruel crush cry culture cup cure curious current curtain curve custom cycle daily damage dance danger dare dark data date daughter dawn dead deal dear death debate debt decade decide declare decline decorate decrease deep deer defeat defend define degree delay deliver demand dense dentist deny depart depend deposit depth deputy derive describe desert design desk despite detail detect develop device diagram dialogue diamond diary dice diet differ digital dinner direct dirt dirty discover discuss disease dish dismiss display distance distant ditch dive divide doctor dog dollar domain donate door dose double doubt dove down dozen draft drag drama draw dream dress drift drill drink drive drop drum dry duck due dull dump dust duty each eager ear early earn earth ease east easy eat echo edge edit educate effort egg either elbow elder elect elegant element elephant else email embark emerge emotion employ empty enable encounter end enemy energy engine english enhance enjoy enough ensure enter entire entry envelope episode equal equip error escape essay estate ethic evening event every exact exam example exceed exchange excite excuse exercise exhibit exist exit expect expense expert explain explode export expose express extend extra eye fabric face factor factory fade fail fair faith fall false fame family famous fancy farm fashion fat fate father fault favor fear feather feature february federal fee feed feel fellow fence festival fetch fever fiber fiction field fierce figure file fill film final finance find fine finger finish fire firm first fish fit fitness fix flag flame flash flat flavor flee fleet flesh flight float flock flood floor flour flow fluent fluid flush focus fog fold folk follow fond food fool foot force forest forget fork formal format former fortune forward found frame free freeze frequent fresh friend frog front frost fruit fuel full fun fund funny furniture further future gain galaxy gallery game gap garage garden garlic garment gas gate gather gaze gear gender general genius genre gentle genuine gesture ghost giant gift ginger giraffe girl give glad glance glass glide glimpse globe glory glove goal goat gold golf good govern grab grace grade grain grand grant grape graph grasp grass grateful grave gray great green greet grief grin grip grocery ground group grow guard guess guest guide guilty guitar habit hair half hall hand handle hang happen happy harbor hard harm harvest hat have hazard head health hear heart heat heaven heavy height helicopter hello helmet help hence herb here hero hidden high highway hill hint hire history hit hobby hockey hold hole holiday hollow home honest honor hope horn horror horse hotel hour house hover hub huge human humor hunt hurry hurt husband icon idea ideal identify idle ignore image imagine immense impact impose improve impulse inch include income indeed index indoor infant influence inform ingredient initial inject injury inner input inquiry insect inside insist inspect inspire install instance instant instead insult intact intake integer intend intense interact interest internal interpret interrupt interval interview into invent invest invite involve iron island issue item jacket january jazz jealous jeans jelly jewel job join joke journal journey joy judge juice jump jungle junior junk just keen keep kernel kettle key kick kid kind kingdom kiss kitchen knee knife knock know label labor lack ladder lady lake lamp land lane language large laser last late laugh laundry lava law lawn lawsuit layer lazy lead leaf league lean learn least leather leave lecture left leg legal leisure lemon lend length lens lesson letter level liberal library license lid life lift light like limb limit line link lion liquid list listen little live load loan local locate lock logic lonely long look loose lord lose loss lot loud lounge love lower loyal luck luggage lunch luxury lyric machine mad magic magnet maid mail main major make manage manner mansion manual maple marble march margin marine mark market marriage mask mass master match material math matter maximum maybe meal mean measure meat mechanism media medical medium meet member memory mental mention menu mercy mere merit merry metal method middle might mild mile milk mill mind mine minor minute mirror miss mistake mix mobile model modern modest moment monitor month mood moon moral more moreover morning most mother motion motor mount mouse mouth move movie much mud muscle museum music must mutual myself mystery myth nail naked name narrow nasty nation native natural near neat necessary neck need negative neglect negotiate neighbor neither nerve nest net network never new news next nice night noble noise none noodle noon nor normal north nose notable note nothing notice notion novel now nuclear number nurse nut oak obey object obscure observe obtain obvious occasion occupy occur ocean odd offer office often oil old olive once one onion online only open opera opinion opponent oppose option orange orbit orchard order organ origin other ought ounce outcome outdoor outer output outside oven over overall overcome owe own owner oxygen oyster pace pack page pain paint pair palace palm panda panel panic paper parade parcel pardon parent park part partner party pass past patch path patient pattern pause pay peace peach peak peanut pear peasant peculiar peel peer pen penalty pencil people pepper perfect perform perhaps period permanent permit person pet phase phone photo phrase physical piano pick picnic picture piece pig pigeon pill pilot pine pink pipe pitch place plain plan plane planet plant plastic plate play please pleasure plenty plot plus pocket poem poet point polar police policy polish polite poll pond pool popular portion pose position possess post potato potential pound pour powder power praise predict prefer premise prepare presence present president press pressure pretend pretty prevent price pride priest primary prime prince print prior prison private prize problem proceed process produce product profit program project promise prompt proof proper property propose prospect protect proud prove provide public pudding pull pulp pulse pump pupil purchase pure purple purpose push put puzzle qualify quality quantity quarter queen question quick quiet quit quite quota quote rabbit race rack radar radio rail rain raise rally ramp ranch random range rapid rare rate rather raw reach react read ready real realm rear reason rebel recall receive recent recipe record recycle reduce refer reflect reform refuse regard region register regret regular reject relate relax release relief rely remain remark remember remind remote remove render rent repair repeat replace reply report represent request rescue research resemble reserve resist resource respect respond rest restore result retain retire return reveal revenue review reward rhythm rib ribbon rice rich rid ride rifle right rigid ring riot ripe rise risk rival river road roast robot rock rocket role roll roof rookie room root rope rose rough round route royal rub rude rug rule run rural rush sad safe sail salad salary sale salt same sample sanction sand satisfy sauce save say scale scan scare scene schedule scheme scholar school science scissors score scout scrap screen script sea search season seat second secret section secure seed seek seem segment select sell seminar senior sense sentence separate series serious serve session set settle seven several severe sew shade shadow shake shallow share sharp sheep sheet shelf shell sheriff shield shift shine ship shirt shock shoe shoot shop short shot should shoulder shout show shower shut shy sick side sigh sight sign signal silence silk silly silver similar simple since sing single sink sir sister site six size ski skill skin skirt sky slave sleep slice slide slight slim slip slope slow small smart smell smile smoke smooth snake snap snow soap soccer social sock soda soft solar soldier solid solve some song soon sophisticated sorry sort soul sound soup source south space spare spark speak special species speech speed spell spend sphere spill spin spirit split sponsor spoon sport spot spray spread spring square squeeze stability stable stadium staff stage stair stake stamp stand star stare start state station status stay steady steal steam steel steep steer stem step stick still stir stock stomach stone stop store storm story stove straight strain strange strap strategy stream street strength stress stretch strict strike string strip stroke strong structure struggle student studio study stuff style subject submit substance succeed such sudden suffer sugar suggest suit summer sun super supply support suppose supreme sure surface surgery surprise surround survey survive suspect sustain swallow swear sweat sweep sweet swim swing switch sword symbol symptom system table tackle tail take tale talent talk tall tank tap tape target task taste tax tea teach team tear technical teen telephone telescope tell temper temple tempo tenant tend tennis tension tent term terrible test text thank theater their theme theory therapy there thick thief thin thing think third thorough thought thousand threat three throat through throw thumb thursday ticket tide tidy tie tight tile till timber time tin tiny tip tire title toast today toddler toe together toilet token tomato tomorrow tone tongue tonight tool tooth top topic toss total touch tough tour toward towel tower town toy trace track trade traffic trail train transfer transform transit translate transmit transport travel tray treat treaty tree trend trial tribe trick trigger trim trip troop trouble truck true truly trunk trust truth try tube tuition tumble tune tunnel turkey turn tutor twelve twenty twice twin two type typical ugly ultimate umbrella unable unaware uncle under undo uniform union unique unit universe unknown unlock until unusual update upgrade upon upper upset urban urge usage use used useful usual utility vacant vacuum vague valid valley valve van various vary vast vegetable vehicle velvet vendor venture venue verb verdict version very vessel veteran via vibrant victory video view village vintage violin virtual virus visible vision visit visual vital vivid vocal voice volcano volume vote voyage wage waist wait wake walk wall wander want war warm warn wash waste watch water wave way weak wealth weapon wear weather weave wedding week weigh welcome welfare west wet whale what wheat wheel when where while whip whisper white whole whose wide wife wild will win wind window wine wing winner winter wipe wire wisdom wise wish with withdraw witness wolf woman wonder wood wool word work world worry worth would wound wrap wrist write wrong yard year yellow yesterday yield yoga young youth zebra zero zone zoom').split(' ');
+ WORDS=Array.from(new Set(WORDS.filter(function(w){return /^[a-z]+$/.test(w);})));
+ var AR_WORDS=Array.from(new Set(('انا انت هو هي احنا انتو هم ده دي دول اللي في من على الى عن مع عند بعد قبل دلوقتي النهاردة بكرة امبارح الصبح بالليل الظهر العصر المغرب العشا عايز عايزة رايح رايحة جاي جاية بيحب بتحب بيشتغل بتشتغل بياكل بيشرب بينام بيصحى بيكتب بيقرا بيسمع بيتكلم بيفكر بيعرف بيشوف بيسافر بيرجع بيروح بييجي بيت شقة اوضة مطبخ حمام باب شباك شارع مدينة قرية بلد مصر القاهرة اسكندرية جيزة منصورة طنطا اسيوط سوهاج اقصر اسوان بحر نيل نهر شمس قمر سما ارض هوا مطر كتاب قلم ورقة مدرسة جامعة كلية طالب طالبة مدرس مهندس دكتور محامي سواق عامل موظف مدير صاحب صاحبة اخ اخت اب ام ابن بنت عيلة ناس راجل ست ولد بنت اكل عيش رز لحمة فراخ سمك خضار فاكهة تفاح موز برتقال عنب بطيخ مانجا شاي قهوة عصير مية لبن سكر ملح جبنة بيض عسل زيت سمنة عربية اتوبيس قطر مترو طيارة عجلة موتوسيكل تاكسي محطة مطار مينا كوبري طريق ميدان سوق محل دكان صيدلية مستشفى بنك مكتب شركة مصنع مزرعة حديقة وقت ساعة دقيقة ثانية يوم اسبوع شهر سنة عمر لحظة بداية نهاية اول اخر جديد قديم كبير صغير طويل قصير سريع بطيء سهل صعب حلو وحش جميل قوي ضعيف شغل فلوس مرتب سعر غالي رخيص ببلاش كتير قليل اكتر اقل احسن افضل مهم ضروري ممكن لازم المفروض يعني عشان لان بس كمان برضه اوي خالص شوية حبة كلام صوت لغة عربي انجليزي فرنساوي سؤال جواب فكرة حكاية خبر معلومة درس امتحان نتيجة نجاح فشل حلم هدف خطة مشروع شغلانة مهنة حرفة صنعة حب قلب روح نفس عقل جسم صحة مرض تعب راحة نوم حلم خوف فرح حزن ضحك دمعة ابتسامة صبر امل ايمان دعا صلاة مسجد كنيسة سلام رحمة كرم اخلاق كمبيوتر موبايل انترنت موقع صفحة صورة فيديو اغنية فيلم مسلسل لعبة كورة ماتش فريق لعيب مدرب بطولة جايزة جمهور ملعب استاد سرعة دقة كتابة لوحة مفاتيح حرف كلمة جملة نص تدريب اختبار نتيجة مقارنة تحسين غلطة صح غلط تركيز انتباه ذاكرة عادة ممارسة شمال جنوب شرق غرب فوق تحت قدام ورا جنب برة جوة بعيد قريب هنا هناك فين امتى ازاي ليه مين ايه كام انهي بحب عاوز نفسي ياريت معلش شكرا اهلا وسهلا صباح الخير مساء النور تصبح على خير الحمد لله ان شاء الله بسم الله ما شاء الله قهوة بلدي شيشة كشري فول طعمية ملوخية محشي فتة كبدة حواوشي بسبوسة كنافة ام علي رز بلبن شربات تمر هندي سوبيا عرقسوس نيل ورد ياسمين فل نعناع ريحان شجرة نخلة قمح قطن برسيم درة قصب بنجر طماطم بطاطس بصل توم فلفل خيار جزر خس بقدونس كزبرة شبت').split(' ')));
+ function generateTextAr(){
+   var out=[],sentenceLeft=0;
+   for(var i=0;i<420;i++){
+     var tok=(optNumbers&&Math.random()<0.12)?numberToken():randWord();
+     if(optPunct){
+       if(sentenceLeft<=0)sentenceLeft=6+Math.floor(Math.random()*9);
+       sentenceLeft--;
+       if(sentenceLeft<=0){var end=Math.random();
+         tok+=end<0.75?'.':(end<0.9?'؟':'!');}
+       else{var mid=Math.random();
+         if(mid<0.09)tok+='،';
+         else if(mid<0.105)tok+='؛';
+         else if(mid<0.12)tok+=':';}
+     }
+     out.push(tok);
+   }
+   return out.join(' ');
+ }
+ function normPattern(k){
+   /* letter-only patterns fold to lowercase (drill words are lowercase);
+      digits/punctuation/case patterns keep their exact form */
+   return /^[A-Za-z]+$/.test(k)?k.toLowerCase():k;
+ }
+ function drillable(d){
+   var bg={},keys={};
+   function addBg(x,w){if(x.k.length===2&&x.k.indexOf(' ')<0){
+     var k=normPattern(x.k);bg[k]=(bg[k]||0)+w;}}
+   d.mistyped.forEach(function(x){addBg(x,x.n);});
+   d.slow.forEach(function(x){addBg(x,1);});
+   d.weak.forEach(function(x){if(x.k!==' '){
+     var k=normPattern(x.k);keys[k]=(keys[k]||0)+x.n;}});
+   return{bigrams:bg,keys:keys,
+     any:Object.keys(bg).length+Object.keys(keys).length>0};
+ }
+ function isSpecial(p){return /[^a-zA-Z\u0621-\u064A\u066E-\u06D3]/.test(p);}
+ function wordEnding(ch){for(var i=0;i<60;i++){var w=randWord();
+   if(w.charAt(w.length-1)===ch)return w;}return null;}
+ function wordStarting(ch){for(var i=0;i<60;i++){var w=randWord();
+   if(w.charAt(0)===ch)return w;}return null;}
+ function specialToken(p){
+   /* Build a readable token containing a digit/punctuation pattern. */
+   var d=function(){return String(Math.floor(Math.random()*10));};
+   if(p.length===1){
+     if(/[0-9]/.test(p))return d()+p+d();
+     if(/[A-Z]/.test(p)){var w=wordStarting(p.toLowerCase())||randWord();
+       return p+w.slice(1);}
+     if(p==='('||p==='"'||p==="'")return p+randWord();
+     return randWord()+p;
+   }
+   var a=p.charAt(0),b=p.charAt(1);
+   if(/[0-9]/.test(a)&&/[0-9]/.test(b))return d()+p+d();
+   if(/[a-z\u0621-\u064A]/.test(a)&&/[0-9]/.test(b)){var w1=wordEnding(a);return w1?w1+b:a+b;}
+   if(/[0-9]/.test(a)&&/[a-z\u0621-\u064A]/.test(b)){var w2=wordStarting(b);return w2?a+w2:a+b;}
+   if(/[a-zA-Z\u0621-\u064A]/.test(a)&&/[^a-zA-Z0-9\u0621-\u064A]/.test(b)){
+     var w3=wordEnding(a.toLowerCase());return w3?w3+b:randWord()+b;}
+   if(/[^a-zA-Z0-9\u0621-\u064A]/.test(a)&&/[a-zA-Z\u0621-\u064A]/.test(b)){
+     var w4=wordStarting(b.toLowerCase());return w4?a+w4:a+b;}
+   return randWord()+p;
+ }
+ function wordScore(w,t){
+   var s=0;
+   Object.keys(t.bigrams).forEach(function(b){var i=0;while((i=w.indexOf(b,i))>=0){s+=3*t.bigrams[b];i++;}});
+   Object.keys(t.keys).forEach(function(k){s+=0.6*t.keys[k]*(w.split(k).length-1);});
+   return s;
+ }
+ function makeDrillText(t){
+   var scored=(lang==='ar'?AR_WORDS:WORDS).map(function(w){return{w:w,s:wordScore(w,t)};});
+   var pool=scored.filter(function(x){return x.s>0;});
+   var filler=scored.filter(function(x){return x.s===0;});
+   var out=[],used={};
+   function pick(list){
+     var tot=0;list.forEach(function(x){tot+=x.s+0.4;});
+     var r=Math.random()*tot;
+     for(var i=0;i<list.length;i++){r-=list[i].s+0.4;if(r<=0)return list[i].w;}
+     return list[list.length-1].w;
+   }
+   var specials=Object.keys(t.bigrams).concat(Object.keys(t.keys))
+     .filter(isSpecial);
+   for(var n=0;n<36;n++){
+     if(specials.length&&n%3===2){
+       out.push(specialToken(specials[(n/3|0)%specials.length]));continue;
+     }
+     var wantTarget=pool.length&&n%5!==4; /* ~80% targeted, rest natural filler */
+     var w='',tries=0;
+     do{w=pick(wantTarget?pool:filler.length?filler:pool);tries++;}
+     while(used[w]>=2&&tries<12);
+     used[w]=(used[w]||0)+1;out.push(w);
+   }
+   return out.join(' ');
+ }
+ function targetErrors(t){
+   var n=0;
+   keyLog.forEach(function(e){
+     if(e.type==='backspace'||e.ok)return;
+     var bg=e.pos>0?text[e.pos-1]+e.expected:'';
+     if(t.bigrams[bg]||t.bigrams[bg.toLowerCase()]||
+        t.keys[e.expected]||t.keys[e.expected.toLowerCase()])n++;
+   });
+   return n;
+ }
+ function patternChips(t){
+   return Object.keys(t.bigrams).concat(Object.keys(t.keys))
+     .map(function(k){return '<span class="tt-chip">'+esc(k)+'</span>';}).join(' ');
+ }
+ function renderGraph(){
+   var el=$('ttGraph'),secs=Math.floor(elapsedMs()/1000);
+   graphBuckets=[];
+   if(secs<3){el.hidden=true;return;}
+   for(var i=0;i<secs;i++)graphBuckets.push(0);
+   keyLog.forEach(function(e){
+     if(e.type==='backspace'||!e.ok)return;
+     var b=Math.floor(e.t/1000);if(b<secs)graphBuckets[b]++;
+   });
+   var wpm=graphBuckets.map(function(c){return c*12;});
+   var max=Math.max.apply(null,wpm.concat([10]));
+   var W=560,H=52,pad=4;
+   var pts=wpm.map(function(v,i){
+     return (pad+i*(W-2*pad)/Math.max(1,wpm.length-1)).toFixed(1)+','+
+            (H-6-(v/max)*(H-16)).toFixed(1);
+   });
+   el.innerHTML='<div class="glab">'+T('Speed each second · peak ','السرعة كل ثانية · الأعلى ')+max+T(' wpm',' كلمة/دقيقة')+'</div>'+
+     '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Words per minute in each second of the test">'+
+     '<polygon fill="rgba(195,85,246,.16)" points="'+pad+','+(H-4)+' '+pts.join(' ')+' '+(W-pad)+','+(H-4)+'"/>'+
+     '<polyline fill="none" stroke="#c355f6" stroke-width="2.5" stroke-linejoin="round" points="'+pts.join(' ')+'"/></svg>';
+   el.hidden=false;
+ }
+ function renderDiagnosis(){
+   var d=diagnose(),el=$('ttDiag');
+   if(!d.enough){
+     el.innerHTML='<h3>'+T('Measured from this test','مقاس من هذا الاختبار')+'</h3><p class="empty">'+T('Not enough data in this test to measure weak patterns. Type at least 30 characters and the patterns will show here.','لا توجد بيانات كافية في هذا الاختبار لقياس الأنماط الضعيفة. اكتب 30 حرفًا على الأقل وستظهر الأنماط هنا.')+'</p>';
+     return d;
+   }
+   if(!d.weak.length&&!d.mistyped.length&&!d.slow.length){
+     el.innerHTML='<h3>'+T('Measured from this test','مقاس من هذا الاختبار')+'</h3><p class="empty">'+T('No weak patterns detected in this test.','لم يتم اكتشاف أنماط ضعيفة في هذا الاختبار.')+'</p>';
+     return d;
+   }
+   el.innerHTML='<h3>'+T('Measured from this test','مقاس من هذا الاختبار')+'</h3>'+
+     chipRow(T('Weak keys','مفاتيح ضعيفة'),d.weak,false)+
+     chipRow(T('Mistyped pairs','أزواج بها أخطاء'),d.mistyped,false)+
+     chipRow(T('Slow pairs','أزواج بطيئة'),d.slow,true);
+   return d;
  }
  function paint(){
    var s=stats(),left=Math.max(0,duration-elapsedMs()/1000);
-   $('ttTime').textContent=Math.ceil(left);
+   $('ttTime').textContent=mode==='drill'?Math.floor(elapsedMs()/1000):Math.ceil(left);
    $('ttWpm').textContent=s.wpm;
    $('ttAcc').textContent=s.acc+'%';
    $('ttOk').textContent=s.ok;
    $('ttBad').textContent=s.bad;
-   $('ttBar').style.width=(started?Math.min(100,elapsedMs()/(duration*1000)*100):0)+'%';
+   $('ttBar').style.width=(mode==='drill'?(chars.length?pos/chars.length*100:0):(started?Math.min(100,elapsedMs()/(duration*1000)*100):0))+'%';
  }
  function placeCaret(){
    var c=chars[Math.min(pos,chars.length-1)];if(!c)return;
@@ -603,23 +1146,85 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
    var line=Math.round(c.offsetTop/lineH);
    var shift=Math.max(0,line-1)*lineH;
    textEl.style.transform='translateY('+(-shift)+'px)';
-   caret.style.transform='translate('+(c.offsetLeft+(pos>=chars.length?c.offsetWidth:0))+'px,'+(c.offsetTop-shift+7)+'px)';
+   var cx=lang==='ar'
+     ?c.offsetLeft+(pos>=chars.length?0:c.offsetWidth)
+     :c.offsetLeft+(pos>=chars.length?c.offsetWidth:0);
+   caret.style.transform='translate('+cx+'px,'+(c.offsetTop-shift+7)+'px)';
  }
- function reset(newIdx){
+ function updateFade(){
+   var on=started&&!finished&&focused&&
+     !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   document.body.classList.toggle('tt-typing',!!on);
+   if(!on)document.body.classList.remove('tt-peek');
+ }
+ function reset(newText,explicitText){
    cancelAnimationFrame(raf);raf=0;
-   if(typeof newIdx==='number')lastTextIdx=newIdx;
-   text=buildText(lastTextIdx);pos=0;started=false;finished=false;
-   startAt=0;elapsedBefore=0;totalKeys=0;correctKeys=0;samples=[];lastSampleSec=-1;
-   input.value='';lastVal='';results.hidden=true;view.hidden=false;overlay.hidden=true;
-   stateEl.textContent='Click the text and start typing.';
+   if(explicitText!=null){text=explicitText;}
+   else if(newText===true){textSource='generated';genText=generateText();text=genText;}
+   else if(textSource==='custom'&&customText){text=customText;}
+   else{if(!genText)genText=generateText();text=genText;textSource='generated';}
+   pos=0;started=false;finished=false;
+   startAt=0;elapsedBefore=0;totalKeys=0;correctKeys=0;samples=[];lastSampleSec=-1;keyLog=[];
+   document.body.classList.remove('tt-done');input.value='';lastVal='';results.hidden=true;view.hidden=false;overlay.hidden=true;
+   $('ttGraph').hidden=true;$('ttDelta').hidden=true;graphBuckets=[];
+   updateActions(false);
+   stateEl.textContent=mode==='drill'?T('Practice: click the text and start typing.','تدريب: اضغط على النص وابدأ الكتابة.'):T('Click the text and start typing.','اضغط على النص وابدأ الكتابة.');
+   document.body.classList.remove('tt-typing','tt-peek');
+   updateModeUI();
    render();paint();placeCaret();
+ }
+ function updateActions(done){
+   var drillBtn=$('ttDrill'),retestBtn=$('ttRetest'),exitBtn=$('ttExit'),
+       restart=$('ttRestart'),newBtn=$('ttNew'),label=$('ttDrillLabel');
+   drillBtn.hidden=true;retestBtn.hidden=true;
+   exitBtn.hidden=mode!=='drill';
+   newBtn.hidden=mode==='drill';
+   $('ttGen').hidden=!(textSource==='custom'&&mode!=='drill');
+   restart.textContent=mode==='drill'?T('New practice text','نص تدريب جديد'):T('Restart','ابدأ من جديد');
+   $('ttDrill').textContent=T('Practice these patterns','تدرب على هذه الأنماط');
+   exitBtn.textContent=T('Exit practice','خروج من التدريب');
+   newBtn.textContent=T('New text','نص جديد');
+   $('ttGen').textContent=T('Use generated text','استخدام نص مولد');
+   label.hidden=mode!=='drill';
+   $('ttTimeLab').textContent=mode==='drill'?T('Seconds','ثوانٍ'):T('Seconds left','ثوانٍ متبقية');
+   if(mode==='drill'&&drillTargets)
+     label.innerHTML=T('Practicing your measured patterns: ','تتدرب على الأنماط المقاسة: ')+patternChips(drillTargets);
+   if(done&&mode==='drill'){retestBtn.hidden=false;
+     retestBtn.textContent=T('Retest (','إعادة الاختبار (')+(baseline?baseline.duration:duration)+T(' seconds)',' ثانية)');}
+ }
+ function startDrill(){
+   var d=diagnose(),t=drillable(d);
+   if(!t.any)return;
+   var s=stats();
+   baseline={wpm:s.wpm,trueAcc:s.trueAcc,typos:s.typos,duration:duration,
+     text:text,source:textSource,targets:t,targetErrors:targetErrors(t)};
+   drillTargets=t;mode='drill';lastDelta=null;
+   reset(null,makeDrillText(t));focusInput();
+ }
+ function exitDrill(){
+   if(baseline)textSource=baseline.source||'generated';
+   mode='test';baseline=null;drillTargets=null;lastDelta=null;
+   reset();focusInput();
+ }
+ function startRetest(){
+   if(!baseline)return;
+   mode='retest';duration=baseline.duration;
+   textSource=baseline.source||'generated';
+   document.querySelectorAll('.tt-dur').forEach(function(x){
+     x.classList.toggle('on',+x.getAttribute('data-dur')===duration);});
+   reset(null,baseline.text);focusInput();
  }
  function finish(){
    finished=true;cancelAnimationFrame(raf);raf=0;
-   elapsedBefore=duration*1000;startAt=0;
+   document.body.classList.remove('tt-typing','tt-peek');
+   if(mode==='drill'||pos>=chars.length)elapsedBefore=elapsedMs();
+   else elapsedBefore=duration*1000;
+   startAt=0;
    var s=stats();
    $('ttRWpm').textContent=s.wpm;
    $('ttRAcc').textContent=s.acc+'%';
+   $('ttRTrue').textContent=s.trueAcc+'%';
+   $('ttRTypos').textContent=s.typos;
    $('ttROk').textContent=s.ok;
    $('ttRBad').textContent=s.bad;
    var cons='—';
@@ -629,45 +1234,133 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
        cons=Math.max(0,Math.round(100-(sd/mean)*100))+'%';}
    }
    $('ttRCons').textContent=cons;
-   $('ttRSum').textContent=duration+'-second test · '+(s.ok+s.bad)+' characters typed · press Tab then Enter to try again.';
-   view.hidden=true;results.hidden=false;overlay.hidden=true;
-   stateEl.textContent='Done. Restart, or load a new text.';
+   var d=renderDiagnosis();renderGraph();updateActions(true);
+   var deltaEl=$('ttDelta');deltaEl.hidden=true;
+   if(mode==='test'||mode==='retest'){
+     if(drillable(d).any)$('ttDrill').hidden=false;
+   }
+   if(mode==='retest'&&baseline){
+     var te=targetErrors(baseline.targets);
+     lastDelta={wpm:s.wpm-baseline.wpm,trueAcc:s.trueAcc-baseline.trueAcc,
+       typos:s.typos-baseline.typos,targetErrors:te-baseline.targetErrors,
+       before:{wpm:baseline.wpm,trueAcc:baseline.trueAcc,typos:baseline.typos,targetErrors:baseline.targetErrors},
+       after:{wpm:s.wpm,trueAcc:s.trueAcc,typos:s.typos,targetErrors:te}};
+     function fmt(v){return (v>0?'+':'')+v;}
+     deltaEl.innerHTML='<strong>'+T('Compared with your test before practice:','مقارنة باختبارك قبل التدريب:')+'</strong> '+
+       T('WPM ','السرعة ')+baseline.wpm+' ← '+s.wpm+' ('+fmt(lastDelta.wpm)+') · '+
+       T('True accuracy ','الدقة الحقيقية ')+baseline.trueAcc+'% ← '+s.trueAcc+'% ('+fmt(lastDelta.trueAcc)+') · '+
+       T('Typos ','الأخطاء ')+baseline.typos+' ← '+s.typos+' ('+fmt(lastDelta.typos)+') · '+
+       T('Targeted-pattern errors ','أخطاء الأنماط المستهدفة ')+baseline.targetErrors+' ← '+te+' ('+fmt(lastDelta.targetErrors)+'). '+
+       T('One retest is a measurement, not proof — scores move between runs.','إعادة اختبار واحدة قياس وليست دليلًا — النتائج تتغير بين المحاولات.');
+     deltaEl.hidden=false;
+   }
+   var cmpEl=$('ttSessionCmp');cmpEl.hidden=true;
+   if(mode==='test'||mode==='retest'){
+     var cmp=recordTestResult(s,d);
+     if(mode==='retest'&&lastDelta)recordDelta(lastDelta);
+     function sfmt(v){return (v>0?'+':'')+v;}
+     var cmpNote='';
+     if(cmp&&(cmp.prevDuration!==cmp.duration||cmp.prevMode!==cmp.mode||cmp.prevLang!==lang)){
+       var parts=[];
+       if(cmp.prevDuration!==cmp.duration)
+         parts.push('your previous test was '+cmp.prevDuration+' seconds and this one was '+cmp.duration);
+       if(cmp.prevMode!==cmp.mode)
+         parts.push('your previous test used '+(cmp.prevMode==='custom'?'custom':'generated')+
+           ' text and this one used '+(cmp.mode==='custom'?'custom':'generated')+' text');
+       if(cmp.prevLang!==lang)
+         parts.push('your previous test was in '+(cmp.prevLang==='ar'?'Arabic':'English')+
+           ' and this one is in '+(lang==='ar'?'Arabic':'English'));
+       cmpNote=lang==='ar'
+         ?' ملحوظة: اختلف الاختبار السابق عن هذا الاختبار (المدة أو مصدر النص أو اللغة)، فقارن بحذر.'
+         :' Note: '+parts.join(', and ')+', so compare with care.';
+     }
+     cmpEl.innerHTML=cmp
+       ?'<strong>'+T('Test ','الاختبار ')+cmp.count+T(' this session.',' في هذه الجلسة.')+'</strong> '+
+         T('Vs your previous test this session: WPM ','مقارنة باختبارك السابق في هذه الجلسة: السرعة ')+
+         cmp.prevWpm+' ← '+s.wpm+' ('+sfmt(cmp.wpm)+') · '+T('True accuracy ','الدقة الحقيقية ')+
+         cmp.prevTrueAcc+'% ← '+s.trueAcc+'% ('+sfmt(cmp.trueAcc)+') · '+T('Typos ','الأخطاء ')+
+         cmp.prevTypos+' ← '+s.typos+' ('+sfmt(cmp.typos)+').'+cmpNote
+       :'<strong>'+T('First test this session.','أول اختبار في هذه الجلسة.')+'</strong> '+
+         T('Your next test will be compared with this one. Progress clears when the browser session ends.','سيقارن اختبارك التالي بهذا الاختبار. يُمسح التقدم عند انتهاء جلسة المتصفح.');
+     cmpEl.hidden=false;
+   }
+   $('ttRSum').textContent=mode==='drill'
+     ?T('Practice complete · ','اكتمل التدريب · ')+(s.ok+s.bad)+T(' characters typed · retest at the same duration to measure the difference.',' حرفًا · أعد الاختبار بنفس المدة لقياس الفرق.')
+     :(textSource==='custom'?T('Custom text','نص مخصص'):T('Generated text','نص مولد'))+' · '+duration+T('-second test · ',' ثانية · ')+(s.ok+s.bad)+T(' characters typed · press Tab then Enter to try again.',' حرفًا · اضغط Tab ثم Enter للمحاولة مرة أخرى.');
+   document.body.classList.add('tt-done');view.hidden=true;results.hidden=false;overlay.hidden=true;
+   stateEl.textContent=mode==='drill'?T('Practice done. Retest, practice again, or exit.','انتهى التدريب. أعد الاختبار أو تدرب مرة أخرى أو اخرج.'):T('Done. Restart, or load a new text.','انتهى. ابدأ من جديد أو حمّل نصًا جديدًا.');
    paint();
  }
  function tick(){
    if(!started||finished)return;
    var e=elapsedMs(),sec=Math.floor(e/1000);
    if(sec!==lastSampleSec&&sec>0){samples.push(correctNow());lastSampleSec=sec;}
-   if(e>=duration*1000){finish();return;}
+   if(e>=(mode==='drill'?60000:duration*1000)){finish();return;}
    paint();raf=requestAnimationFrame(tick);
  }
  function begin(){
    started=true;startAt=performance.now();
-   stateEl.textContent='Typing…';
+   stateEl.textContent=T('Typing…','تكتب الآن…');
    raf=requestAnimationFrame(tick);
  }
  function typeChar(ch){
    if(finished||pos>=chars.length)return;
    if(!started)begin();
    totalKeys++;
-   if(ch===text[pos]){correctKeys++;chars[pos].classList.add('ok');chars[pos].classList.remove('bad');}
+   var ok=ch===text[pos];
+   keyLog.push({t:elapsedMs(),pos:pos,expected:text[pos],typed:ch,ok:ok,corrected:false});
+   if(ok){correctKeys++;chars[pos].classList.add('ok');chars[pos].classList.remove('bad');}
    else{chars[pos].classList.add('bad');chars[pos].classList.remove('ok');}
    pos++;placeCaret();paint();
+   document.body.classList.remove('tt-peek');updateFade();
+   if(pos>=chars.length)finish(); /* drill + custom text end on completion */
  }
  function backspace(){
    if(finished||pos===0)return;
-   pos--;chars[pos].classList.remove('ok','bad');placeCaret();paint();
+   pos--;chars[pos].classList.remove('ok','bad');
+   keyLog.push({type:'backspace',t:elapsedMs(),pos:pos});
+   for(var i=keyLog.length-2;i>=0;i--){
+     if(keyLog[i].type!=='backspace'&&keyLog[i].pos===pos&&!keyLog[i].corrected){
+       keyLog[i].corrected=true;break;}
+   }
+   placeCaret();paint();
  }
- var lastVal='';
- input.addEventListener('input',function(){
+ var lastVal='',lastComposed='',lastComposedAt=0,lastBackspaceKeyAt=0;
+ function processInput(e){
+   /* Prefer InputEvent.data: diffing the hidden input's value breaks for
+      Arabic, where keystrokes prepend in the value instead of appending,
+      so the diff hands typeChar the wrong characters. Clearing the input
+      after each keystroke keeps caret/value state from accumulating. */
+   if(e&&e.inputType==='deleteContentBackward'){
+     if(Date.now()-lastBackspaceKeyAt>=80)backspace();
+     input.value='';lastVal='';return;
+   }
+   if(e&&e.data&&(e.inputType==='insertText'||
+       e.inputType==='insertCompositionText'||e.type==='compositionend')){
+     for(var i=0;i<e.data.length;i++)typeChar(e.data[i]);
+     input.value='';lastVal='';return;
+   }
    var v=input.value;
    if(v.length>lastVal.length){
      var added=v.slice(lastVal.length);
-     for(var i=0;i<added.length;i++)typeChar(added[i]);
+     for(var k=0;k<added.length;k++)typeChar(added[k]);
    }else if(v.length<lastVal.length){
      for(var j=0;j<lastVal.length-v.length;j++)backspace();
    }
    if(input.value.length>400){input.value='';lastVal='';}else lastVal=input.value;
+ }
+ input.addEventListener('compositionstart',function(){composing=true;});
+ input.addEventListener('compositionend',function(e){
+   composing=false;lastComposed=e.data||'';lastComposedAt=Date.now();
+   if(e.data)processInput(e);else processInput();
+ });
+ input.addEventListener('input',function(e){
+   if(composing)return;
+   /* some browsers fire a trailing input event repeating composed text */
+   if(e.data&&e.data===lastComposed&&Date.now()-lastComposedAt<80){
+     input.value='';lastVal='';return;
+   }
+   processInput(e);
  });
  input.addEventListener('paste',function(e){e.preventDefault();});
  box.addEventListener('paste',function(e){e.preventDefault();});
@@ -675,41 +1368,205 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
  box.addEventListener('mousedown',function(e){e.preventDefault();focusInput();});
  box.addEventListener('touchend',function(){focusInput();},{passive:true});
  input.addEventListener('focus',function(){
-   focused=true;box.classList.add('focused');overlay.hidden=true;
+   focused=true;box.classList.add('focused');overlay.hidden=true;updateFade();
    if(started&&!finished&&!startAt){startAt=performance.now();raf=requestAnimationFrame(tick);}
  });
  input.addEventListener('blur',function(){
-   focused=false;box.classList.remove('focused');
+   focused=false;box.classList.remove('focused');updateFade();
    if(started&&!finished){
      elapsedBefore=elapsedMs();startAt=0;cancelAnimationFrame(raf);raf=0;
-     overlay.hidden=false;stateEl.textContent='Paused. Click the text to continue.';
+     overlay.hidden=false;stateEl.textContent=T('Paused. Click the text to continue.','متوقف مؤقتًا. اضغط على النص للمتابعة.');
    }
+ });
+ document.addEventListener('mousemove',function(e){
+   if(!started||finished)return;
+   if(e.target.closest&&e.target.closest(
+     '.topnav-bar,.tool-head,footer,.tt-controls,.tt-modes,.disclaimer'))
+     document.body.classList.add('tt-peek');
+   else if(e.target.closest&&e.target.closest('#ttBox'))
+     document.body.classList.remove('tt-peek');
  });
  document.addEventListener('keydown',function(e){
    if(window.__modalOpen&&window.__modalOpen())return;
+   if(e.target&&e.target.id==='ttCustomInput')return; /* typing own text */
    if(e.key==='Tab'&&focused){tabArmed=true;setTimeout(function(){tabArmed=false;},600);return;}
-   if(e.key==='Enter'&&tabArmed){e.preventDefault();tabArmed=false;reset();focusInput();return;}
-   if(e.key==='Escape'&&focused){reset();focusInput();}
+   if(e.key==='Enter'&&tabArmed){e.preventDefault();tabArmed=false;
+     if(mode==='drill')reset(null,makeDrillText(drillTargets));else reset();focusInput();return;}
+   if(e.key==='Escape'&&focused){if(mode==='drill')exitDrill();else{mode='test';reset();focusInput();}}
+   /* Hidden input is cleared per keystroke, so Backspace needs keydown;
+      the matching delete input event is deduped in processInput. */
+   if(e.key==='Backspace'&&focused&&e.target&&e.target.id==='ttInput'){
+     e.preventDefault();lastBackspaceKeyAt=Date.now();backspace();}
  });
  document.querySelectorAll('.tt-dur').forEach(function(b){
    b.addEventListener('click',function(){
      document.querySelectorAll('.tt-dur').forEach(function(x){x.classList.remove('on');});
      b.classList.add('on');duration=+b.getAttribute('data-dur');
-     reset();focusInput();
+     adoptStoredIfNewer();sess.settings.duration=duration;saveSession();
+     mode='test';baseline=null;drillTargets=null;reset();focusInput();
    });
  });
- $('ttRestart').addEventListener('click',function(){reset();focusInput();});
+ $('ttRestart').addEventListener('click',function(){
+   if(mode==='drill')reset(null,makeDrillText(drillTargets));
+   else{mode='test';baseline=null;reset();}
+   focusInput();});
+ $('ttDrill').addEventListener('click',startDrill);
+ $('ttRetest').addEventListener('click',startRetest);
+ $('ttExit').addEventListener('click',exitDrill);
  $('ttNew').addEventListener('click',function(){
-   var n;do{n=Math.floor(Math.random()*TEXTS.length);}while(n===lastTextIdx);
-   reset(n);focusInput();
+   mode='test';baseline=null;drillTargets=null;reset(true);focusInput();
  });
+ /* ---- Numbers/Punctuation switches + custom text (Milestone 4) ----
+    Switch choices live in the session settings only. Custom text lives
+    in this tab's memory only: never in the session cache, never sent. */
+ function updateModeUI(){
+   var nb=$('ttNumToggle'),pb=$('ttPunctToggle');
+   if(!nb||!pb)return;
+   nb.classList.toggle('on',optNumbers);
+   nb.setAttribute('aria-pressed',optNumbers?'true':'false');
+   pb.classList.toggle('on',optPunct);
+   pb.setAttribute('aria-pressed',optPunct?'true':'false');
+   $('ttNumToggle').textContent=T('Numbers','الأرقام');
+   $('ttPunctToggle').textContent=T('Punctuation','علامات الترقيم');
+   $('ttCustomBtn').textContent=T('Custom text','نص مخصص');
+   $('ttSource').textContent=textSource==='custom'
+     ?T('Custom text · this tab only','نص مخصص · هذا التبويب فقط')
+     :T('Generated text','نص مولد')+(optNumbers?T(' · numbers',' · أرقام'):'')+(optPunct?T(' · punctuation',' · ترقيم'):'');
+   $('ttCustomClear').hidden=textSource!=='custom';
+ }
+ function saveModeSettings(){
+   adoptStoredIfNewer();
+   sess.settings.numbers=optNumbers;sess.settings.punct=optPunct;
+   saveSession();
+ }
+ function toggleMode(which){
+   if(which==='numbers')optNumbers=!optNumbers;else optPunct=!optPunct;
+   saveModeSettings();
+   mode='test';baseline=null;drillTargets=null;
+   if(textSource==='generated'){genText=generateText();}
+   reset();updateModeUI();focusInput();
+ }
+ $('ttNumToggle').addEventListener('click',function(){toggleMode('numbers');});
+ $('ttPunctToggle').addEventListener('click',function(){toggleMode('punct');});
+ function normalizeCustom(raw){
+   var t=String(raw||'').replace(/[\u0000-\u001F\u007F]/g,' ')
+     .replace(/\s+/g,' ').trim().slice(0,2000);
+   /* split very long words so they fit the line on small screens */
+   return t.split(' ').map(function(w){
+     return w.length>28?w.replace(/(.{28})/g,'$1 '):w;
+   }).join(' ').replace(/\s+/g,' ').trim();
+ }
+ $('ttCustomBtn').addEventListener('click',function(){
+   var panel=$('ttCustom'),open=panel.hidden;
+   panel.hidden=!open;
+   document.body.classList.toggle('tt-custom-open',open);
+   this.setAttribute('aria-expanded',open?'true':'false');
+   if(open)$('ttCustomInput').focus();
+ });
+ $('ttCustomInput').addEventListener('input',function(){
+   $('ttCustomCount').textContent=this.value.length.toLocaleString()+
+     T(' / 2,000 characters',' / 2,000 حرف');
+   $('ttCustomMsg').textContent='';
+ });
+ $('ttCustomUse').addEventListener('click',function(){
+   var t=normalizeCustom($('ttCustomInput').value);
+   if(t.length<20){
+     $('ttCustomMsg').textContent=T('Please enter at least 20 characters.','من فضلك أدخل 20 حرفًا على الأقل.');
+     return;
+   }
+   customText=t;textSource='custom';
+   mode='test';baseline=null;drillTargets=null;lastDelta=null;
+   $('ttCustom').hidden=true;
+   document.body.classList.remove('tt-custom-open');
+   $('ttCustomBtn').setAttribute('aria-expanded','false');
+   reset();focusInput();
+ });
+ function useGeneratedText(){
+   customText='';$('ttCustomInput').value='';
+   $('ttCustomCount').textContent=T('0 / 2,000 characters','0 / 2,000 حرف');
+   $('ttCustom').hidden=true;
+   document.body.classList.remove('tt-custom-open');
+   mode='test';baseline=null;drillTargets=null;lastDelta=null;
+   reset(true);focusInput();
+ }
+ $('ttCustomClear').addEventListener('click',useGeneratedText);
+ $('ttGen').addEventListener('click',useGeneratedText);
+
+ function applyLang(){
+   document.body.classList.toggle('tt-lang-ar',lang==='ar');
+   $('ttLangEn').classList.toggle('on',lang==='en');
+   $('ttLangEn').setAttribute('aria-pressed',lang==='en'?'true':'false');
+   $('ttLangAr').classList.toggle('on',lang==='ar');
+   $('ttLangAr').setAttribute('aria-pressed',lang==='ar'?'true':'false');
+   document.querySelectorAll('.tt-dur').forEach(function(b){
+     b.textContent=b.getAttribute('data-dur')+T(' seconds',' ثانية');});
+   $('ttWpmLab').textContent=T('Words per minute','كلمة في الدقيقة');
+   $('ttAccLab').textContent=T('Accuracy','الدقة');
+   $('ttOkLab').textContent=T('Correct characters','حروف صحيحة');
+   $('ttBadLab').textContent=T('Incorrect characters','حروف خاطئة');
+   $('ttBigLab').textContent=T('Words per minute','كلمة في الدقيقة');
+   $('ttRAccLab').textContent=T('Accuracy','الدقة');
+   $('ttRTrueLab').textContent=T('True accuracy','الدقة الحقيقية');
+   $('ttRTyposLab').textContent=T('Typos','أخطاء الكتابة');
+   $('ttROkLab').textContent=T('Correct characters','حروف صحيحة');
+   $('ttRBadLab').textContent=T('Incorrect characters','حروف خاطئة');
+   $('ttRConsLab').textContent=T('Consistency','الثبات');
+   $('ttShortcut').textContent=T('Shortcut: Tab then Enter restarts. Esc resets.',
+     'اختصار: Tab ثم Enter للبدء من جديد. Esc للإعادة.');
+   $('ttClearSession').textContent=T('Clear session progress','مسح تقدم الجلسة');
+   overlay.innerHTML=T('Click here to keep typing.','اضغط هنا لمواصلة الكتابة.')+
+     '<br><span style="font-weight:400;font-size:14px;color:var(--silver)">'+
+     T('Your test is paused exactly where you left it.','اختبارك متوقف تمامًا حيث تركته.')+'</span>';
+   $('ttCustomInput').placeholder=T(
+     'Paste or type your own text here (up to 2,000 characters). It stays in this tab only and is never stored or sent anywhere.',
+     'الصق أو اكتب نصك هنا (حتى 2,000 حرف). يبقى في هذا التبويب فقط ولا يُحفظ ولا يُرسل إلى أي مكان.');
+   $('ttCustomInput').dir=lang==='ar'?'rtl':'auto';
+   /* Hidden input must match text direction, or Arabic keystrokes
+      prepend instead of append and every character lands wrong. */
+   input.dir=lang==='ar'?'rtl':'ltr';
+   $('ttCustomUse').textContent=T('Use this text','استخدام هذا النص');
+   $('ttCustomClear').textContent=T('Use generated text','استخدام نص مولد');
+   $('ttCustomNote').textContent=T(
+     'Line breaks and extra spaces become single spaces, and very long words are split so they fit. The test ends when the time runs out or when you finish the text, whichever comes first.',
+     'تتحول فواصل الأسطر والمسافات الزائدة إلى مسافة واحدة، وتُقسم الكلمات الطويلة جدًا لتناسب السطر. ينتهي الاختبار عند انتهاء الوقت أو عند إنهاء النص، أيهما أولًا.');
+   updateModeUI();renderSessionBar();
+ }
+ function setLang(next){
+   if(next===lang)return;
+   adoptStoredIfNewer();lang=next;sess.settings.lang=lang;saveSession();
+   mode='test';baseline=null;drillTargets=null;lastDelta=null;
+   applyLang();
+   if(textSource==='generated'){genText=generateText();}
+   reset();focusInput();
+ }
+ $('ttLangEn').addEventListener('click',function(){setLang('en');});
+ $('ttLangAr').addEventListener('click',function(){setLang('ar');});
  window.addEventListener('resize',placeCaret);
- lastTextIdx=Math.floor(Math.random()*TEXTS.length);
+ if([15,30,60,120].indexOf(sess.settings.duration)>=0){
+   duration=sess.settings.duration;
+   document.querySelectorAll('.tt-dur').forEach(function(x){
+     x.classList.toggle('on',+x.getAttribute('data-dur')===duration);});
+ }
+ $('ttClearSession').addEventListener('click',clearSessionProgress);
+ optNumbers=!!sess.settings.numbers;optPunct=!!sess.settings.punct;
+ lang=sess.settings.lang==='ar'?'ar':'en';
+ applyLang();
+ renderSessionBar();
  reset();
  /* test hooks (read-only state for QA) */
  window.__tt={state:function(){var s=stats();return{pos:pos,started:started,finished:finished,duration:duration,
-   wpm:s.wpm,acc:s.acc,ok:s.ok,bad:s.bad,totalKeys:totalKeys,correctKeys:correctKeys,
-   elapsed:Math.round(elapsedMs()),textStart:text.slice(0,60)};},
+   wpm:s.wpm,acc:s.acc,trueAcc:s.trueAcc,typos:s.typos,ok:s.ok,bad:s.bad,totalKeys:totalKeys,correctKeys:correctKeys,
+   logLength:keyLog.length,diagnosis:diagnose(),mode:mode,graphBuckets:graphBuckets.slice(),
+   drillTargets:drillTargets,baseline:baseline?{wpm:baseline.wpm,trueAcc:baseline.trueAcc,typos:baseline.typos,duration:baseline.duration,targetErrors:baseline.targetErrors}:null,
+   delta:lastDelta,wordCount:WORDS.length,source:textSource,
+   optNumbers:optNumbers,optPunct:optPunct,customActive:!!customText,lang:lang,arWordCount:AR_WORDS.length,
+   fade:document.body.classList.contains('tt-typing'),
+   session:{tests:sess.tests.length,deltas:sess.deltas.length,
+     revision:sess.revision,fallback:sessFallback,restored:sessRestored,
+     cookie:cookiePresent(),hubPath:hubPath,comparison:lastComparison,
+     settingsDuration:sess.settings.duration,
+     settingsNumbers:!!sess.settings.numbers,settingsPunct:!!sess.settings.punct,settingsLang:sess.settings.lang||'en'},
+   elapsed:Math.round(elapsedMs()),textStart:text.slice(0,60),fullText:text};},
    setDuration:function(d){duration=d;reset();}};
 })();
 

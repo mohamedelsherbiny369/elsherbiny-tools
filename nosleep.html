@@ -1787,5 +1787,15 @@ render();
 })();
 </script>
 <script>(function(){var d=document.getElementById('toolsDropdown'),b=document.getElementById('toolsMenuBtn');if(!d||!b)return;b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();</script>
+<script>
+/* Elsherbiny Tools shared-shell session cleanup: read-only check. If the
+   typing tool's static session cookie is absent, a new browser session has
+   started, so delete its temporary session cache. Never sets the cookie. */
+(function(){try{
+ if(!/(?:^|; )et_session=1(?:;|$)/.test(document.cookie)&&
+    localStorage.getItem('et-typing-session-v1')!==null)
+   localStorage.removeItem('et-typing-session-v1');
+}catch(e){}})();
+</script>
 </body>
 </html>
