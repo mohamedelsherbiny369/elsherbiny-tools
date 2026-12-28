@@ -498,8 +498,24 @@ body.tt-typing.tt-peek .tt-controls,body.tt-typing.tt-peek .tt-modes,body.tt-typ
 /* v21: only the typed text is Arabic/RTL; every label and control stays
    English and left-to-right, per Mohamed's device feedback. */
 body.tt-lang-ar .tt-text{direction:rtl;text-align:right;letter-spacing:0;
+ /* NOTE: unicode-bidi:plaintext on this container reverses word order
+    in Chromium (verified v23) — plaintext lives on each word instead. */
  font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:500;
  font-size:27px;line-height:52px}
+/* v23 FINAL Arabic fix: each Arabic word is ONE intact text node, shaped
+   natively exactly like a normal Arabic paragraph. No per-character
+   spans, no ZWJ injection (that forced every letter into its own box,
+   so widths/baseline/dots never matched real Arabic text). Typed
+   progress is a second intact copy of the same word, clipped from the
+   left so only the typed (right) portion shows bright; errors get a
+   red underline segment under the wrong part. Glyphs never split. */
+body.tt-lang-ar .tt-text .aw{position:relative;display:inline-block;white-space:nowrap;unicode-bidi:plaintext}
+body.tt-lang-ar .tt-text .aw-base{color:rgba(200,200,208,.42)}
+body.tt-lang-ar .tt-text .aw-done{position:absolute;inset:0;color:#f6ecff;pointer-events:none;
+ clip-path:inset(0 0 0 100%)}
+body.tt-lang-ar .tt-text .aw-err{position:absolute;height:3px;border-radius:2px;
+ background:#ff5c7a;box-shadow:0 0 6px rgba(255,92,122,.8);pointer-events:none}
+body.tt-lang-ar .tt-text .aw-sp.bad{background:rgba(255,80,110,.45);border-radius:3px}
 body.tt-lang-ar .tt-view{height:156px}
 body.tt-lang-ar .tt-text .w{unicode-bidi:isolate}
 body.tt-lang-ar .tt-text .w.num{direction:ltr;unicode-bidi:isolate}
@@ -878,7 +894,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
  initSession();
  var box=$('ttBox'),input=$('ttInput'),textEl=$('ttText'),caret=$('ttCaret'),view=$('ttView'),
      overlay=$('ttOverlay'),results=$('ttResults'),stateEl=$('ttState');
- var duration=60,text='',chars=[],pos=0,started=false,finished=false,
+ var duration=60,text='',chars=[],charState=[],arWords=[],scrollShift=0,pos=0,started=false,finished=false,
      startAt=0,elapsedBefore=0,raf=0,totalKeys=0,correctKeys=0,
      samples=[],lastSampleSec=-1,tabArmed=false,focused=false,
      keyLog=[],mode='test',baseline=null,drillTargets=null,lastDelta=null,graphBuckets=[],
@@ -934,22 +950,108 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
  function render(){
    textEl.innerHTML='';
    textEl.dir=lang==='ar'?'rtl':'ltr';
+   charState=new Array(text.length).fill('');
+   arWords=[];scrollShift=0;
    var words=text.split(' '),ci=0;
+   if(lang==='ar'){
+     /* v23: intact words. Base + clipped bright copy + error underlines.
+        The word text node is exactly the sentence word, untouched. */
+     words.forEach(function(w,wi){
+       var ws=document.createElement('span');
+       var isNum=/[0-9]/.test(w);
+       ws.className='w aw'+(isNum?' num':'');
+       if(isNum)ws.dir='ltr';
+       var base=document.createElement('span');base.className='aw-base';
+       base.textContent=w;
+       var done=document.createElement('span');done.className='aw-done';
+       done.setAttribute('aria-hidden','true');done.textContent=w;
+       ws.appendChild(base);ws.appendChild(done);
+       textEl.appendChild(ws);
+       arWords.push({start:ci,end:ci+w.length,word:w,el:ws,
+         node:base.firstChild,done:done,isNum:isNum});
+       ci+=w.length;
+       if(wi<words.length-1){
+         var sp=document.createElement('span');sp.className='aw-sp';
+         sp.textContent=' ';sp.dataset.idx=ci;
+         textEl.appendChild(sp);ci++;
+       }
+     });
+     chars=[];
+     return;
+   }
    words.forEach(function(w,wi){
      var ws=document.createElement('span');ws.className='w';
-     if(lang==='ar'&&/[0-9]/.test(w)){ws.className='w num';ws.dir='ltr';}
      for(var k=0;k<w.length;k++){var s=document.createElement('span');s.className='c';
-       /* ZWJ joiners keep Arabic letters in their connected forms across
-          per-character spans, so coloring never breaks the joining. */
-       var pre=(lang==='ar'&&isArLetter(w[k])&&isArLetter(w[k-1]))?'\u200D':'';
-       var post=(lang==='ar'&&isArLetter(w[k])&&isArLetter(w[k+1]))?'\u200D':'';
-       s.textContent=pre+w[k]+post;ws.appendChild(s);ci++;}
+       s.textContent=w[k];ws.appendChild(s);ci++;}
      textEl.appendChild(ws);
      if(wi<words.length-1){var sp=document.createElement('span');sp.className='c sp';sp.textContent=' ';textEl.appendChild(sp);ci++;}
    });
    chars=Array.prototype.slice.call(textEl.querySelectorAll('.c'));
  }
- function correctNow(){var n=0;for(var i=0;i<pos;i++)if(chars[i].classList.contains('ok'))n++;return n;}
+ function arWordAt(idx){
+   for(var i=0;i<arWords.length;i++)
+     if(idx>=arWords[i].start&&idx<arWords[i].end)return arWords[i];
+   return null;
+ }
+ function arRangeRect(m,a,b){
+   /* Native measurement on the intact text node. */
+   var r=document.createRange();
+   r.setStart(m.node,Math.max(0,Math.min(a,m.word.length)));
+   r.setEnd(m.node,Math.max(0,Math.min(b,m.word.length)));
+   var rects=r.getClientRects();
+   return rects.length?rects[0]:r.getBoundingClientRect();
+ }
+ function updateArWord(m){
+   if(!m)return;
+   var typed=0;
+   for(var i=m.start;i<m.end;i++)if(charState[i])typed++;
+   /* Reveal the typed portion: Arabic is typed from the right, so clip
+      away the untyped left part. Fraction from native Range widths,
+      not character count, so the bright edge tracks real glyphs. */
+   var frac=0;
+   if(typed>0){
+     var full=arRangeRect(m,0,m.word.length);
+     var part=arRangeRect(m,0,typed);
+     if(full&&full.width>0&&part)frac=Math.min(1,part.width/full.width);
+     else frac=typed/m.word.length;
+   }
+   m.done.style.clipPath=m.isNum?'inset(0 '+((1-frac)*100)+'% 0 0)':'inset(0 0 0 '+((1-frac)*100)+'%)';
+   /* Error underlines under each wrong character segment. */
+   var olds=m.el.querySelectorAll('.aw-err');
+   for(var j=0;j<olds.length;j++)olds[j].remove();
+   var wrect=m.el.getBoundingClientRect();
+   for(var k=m.start;k<m.end;k++){
+     if(charState[k]!=='bad')continue;
+     var cr=arRangeRect(m,k-m.start,k-m.start+1);
+     if(!cr||!cr.width)continue;
+     var u=document.createElement('span');u.className='aw-err';
+     u.style.left=(cr.left-wrect.left)+'px';
+     u.style.width=Math.max(4,cr.width)+'px';
+     u.style.top=(cr.bottom-wrect.top-2)+'px';
+     m.el.appendChild(u);
+   }
+ }
+ function setCharState(idx,st){
+   charState[idx]=st;
+   if(lang==='ar'){
+     if(text[idx]===' '){
+       var sp=textEl.querySelector('.aw-sp[data-idx="'+idx+'"]');
+       if(sp)sp.classList.toggle('bad',st==='bad');
+     }else updateArWord(arWordAt(idx));
+   }else if(chars[idx]){
+     chars[idx].classList.toggle('ok',st==='ok');
+     chars[idx].classList.toggle('bad',st==='bad');
+   }
+ }
+ function ensureCairo(){
+   /* Wait for Cairo before first Arabic render / re-place caret after
+      it arrives, so fallback-font metrics never misalign the text. */
+   if(lang!=='ar'||!document.fonts||!document.fonts.load)return;
+   document.fonts.load('500 27px Cairo','الشمس بتطلع').then(function(){
+     if(lang==='ar'){arWords.forEach(updateArWord);placeCaret();}
+   }).catch(function(){});
+ }
+ function correctNow(){var n=0;for(var i=0;i<pos;i++)if(charState[i]==='ok')n++;return n;}
  function wrongNow(){return pos-correctNow();}
  function elapsedMs(){
    if(!started)return 0;
@@ -1172,31 +1274,44 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    var showPause=started&&!finished;
    $('ttPauseBtn').hidden=!showPause||manualPaused;
    $('ttStopBtn').hidden=!showPause;
-   $('ttBar').style.width=(mode==='drill'?(chars.length?pos/chars.length*100:0):(started?Math.min(100,elapsedMs()/(duration*1000)*100):0))+'%';
+   $('ttBar').style.width=(mode==='drill'?(text.length?pos/text.length*100:0):(started?Math.min(100,elapsedMs()/(duration*1000)*100):0))+'%';
  }
  function placeCaret(){
-   var c=chars[Math.min(pos,chars.length-1)];if(!c)return;
-   /* v22 root-cause fix for the row-4 slip: the caret now lives INSIDE
-      the scrolling text element, so the line-scroll transform moves
-      text and caret together, identically, every frame. Before, the
-      caret was a sibling positioned from a rect read before the
-      .28s text transition ran, with its own .09s transition, so on
-      line scrolls it lagged/slipped below the line until the next
-      keystroke re-placed it. Coordinates are in text space
-      (offsetLeft/offsetTop), no transition on the caret itself. */
    if(caret.parentNode!==textEl)textEl.appendChild(caret);
    var lineH=parseFloat(getComputedStyle(textEl).lineHeight)||46;
-   var line=Math.round(c.offsetTop/lineH);
-   var shift=Math.max(0,line-1)*lineH;
-   textEl.style.transform='translateY('+(-shift)+'px)';
    var fs=parseFloat(getComputedStyle(textEl).fontSize)||23;
    var h=Math.round(fs*1.22);
    caret.style.height=h+'px';
-   var cx;
-   if(lang==='ar')cx=(pos>=chars.length?c.offsetLeft:c.offsetLeft+c.offsetWidth-3);
-   else cx=(pos>=chars.length?c.offsetLeft+c.offsetWidth-3:c.offsetLeft);
+   var cx,cy,line;
+   if(lang==='ar'){
+     /* Caret from native Range rects on intact Arabic text. */
+     if(!arWords.length)return;
+     var idx=Math.min(pos,text.length-1);
+     var m=arWordAt(idx),rect=null,atRight=true;
+     if(pos>=text.length){m=arWords[arWords.length-1];
+       rect=arRangeRect(m,m.word.length-1,m.word.length);atRight=false;}
+     else if(text[idx]===' '){m=arWordAt(idx-1)||arWords[0];
+       rect=m?arRangeRect(m,m.word.length-1,m.word.length):null;atRight=false;}
+     else{rect=arRangeRect(m,idx-m.start,idx-m.start+1);atRight=!m.isNum;}
+     if(!rect)return;
+     var tr=textEl.getBoundingClientRect();
+     var localTop=rect.top-tr.top; /* both rects carry the same transform, so the difference is layout-local */
+     line=Math.max(0,Math.round(localTop/lineH));
+     var shift=Math.max(0,line-1)*lineH;
+     scrollShift=shift;
+     textEl.style.transform='translateY('+(-shift)+'px)';
+     cx=(atRight?rect.right:rect.left)-tr.left-1;
+     cy=localTop+((rect.height||lineH)-h)/2;
+   }else{
+     var c=chars[Math.min(pos,chars.length-1)];if(!c)return;
+     line=Math.round(c.offsetTop/lineH);
+     var shift2=Math.max(0,line-1)*lineH;
+     scrollShift=shift2;
+     textEl.style.transform='translateY('+(-shift2)+'px)';
+     cx=(pos>=text.length?c.offsetLeft+c.offsetWidth-3:c.offsetLeft);
+     cy=c.offsetTop+((c.offsetHeight||lineH)-h)/2;
+   }
    cx=Math.max(0,Math.min(cx,textEl.clientWidth-3));
-   var cy=c.offsetTop+((c.offsetHeight||lineH)-h)/2;
    caret.style.transform='translate('+cx+'px,'+cy+'px)';
  }
  function updateFade(){
@@ -1219,7 +1334,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    stateEl.textContent=mode==='drill'?'Practice: just start typing.':'Just start typing — the clock starts with your first key.';
    document.body.classList.remove('tt-typing','tt-peek');
    updateModeUI();
-   render();paint();placeCaret();
+   render();paint();placeCaret();ensureCairo();
  }
  function updateActions(done){
    var drillBtn=$('ttDrill'),retestBtn=$('ttRetest'),exitBtn=$('ttExit'),
@@ -1267,7 +1382,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    manualPaused=false;document.body.classList.remove('tt-paused');$('ttPause').hidden=true;
    finished=true;cancelAnimationFrame(raf);raf=0;
    document.body.classList.remove('tt-typing','tt-peek');
-   if(earlyFinish||mode==='drill'||pos>=chars.length)elapsedBefore=elapsedMs();
+   if(earlyFinish||mode==='drill'||pos>=text.length)elapsedBefore=elapsedMs();
    else elapsedBefore=duration*1000;
    startAt=0;
    var s=stats();
@@ -1376,20 +1491,20 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    raf=requestAnimationFrame(tick);
  }
  function typeChar(ch){
-   if(finished||manualPaused||pos>=chars.length)return;
+   if(finished||manualPaused||pos>=text.length)return;
    if(!started)begin();
    totalKeys++;
    var ok=ch===text[pos];
    keyLog.push({t:elapsedMs(),pos:pos,expected:text[pos],typed:ch,ok:ok,corrected:false});
-   if(ok){correctKeys++;chars[pos].classList.add('ok');chars[pos].classList.remove('bad');}
-   else{chars[pos].classList.add('bad');chars[pos].classList.remove('ok');}
+   if(ok)correctKeys++;
+   setCharState(pos,ok?'ok':'bad');
    pos++;placeCaret();paint();
    document.body.classList.remove('tt-peek');updateFade();
-   if(pos>=chars.length)finish(); /* drill + custom text end on completion */
+   if(pos>=text.length)finish(); /* drill + custom text end on completion */
  }
  function backspace(){
    if(finished||manualPaused||pos===0)return;
-   pos--;chars[pos].classList.remove('ok','bad');
+   pos--;setCharState(pos,'');
    keyLog.push({type:'backspace',t:elapsedMs(),pos:pos});
    for(var i=keyLog.length-2;i>=0;i--){
      if(keyLog[i].type!=='backspace'&&keyLog[i].pos===pos&&!keyLog[i].corrected){
@@ -1579,6 +1694,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
 
  function applyLang(){
    document.body.classList.toggle('tt-lang-ar',lang==='ar');
+   if(typeof ensureCairo==='function')ensureCairo();
    $('ttLangEn').classList.toggle('on',lang==='en');
    $('ttLangEn').setAttribute('aria-pressed',lang==='en'?'true':'false');
    $('ttLangAr').classList.toggle('on',lang==='ar');
