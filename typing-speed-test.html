@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Typing Speed Test","description":"Typing speed test measuring words per minute and accuracy live in the browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohamed Elsherbiny"}}</script>
 <link rel="canonical" href="https://mohamedelsherbiny369.github.io/elsherbiny-tools/typing-speed-test.html">
 <meta property="og:type" content="website">
@@ -379,7 +379,7 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 .tt-box:focus-visible,.tt-box.focused{border-color:rgba(195,85,246,.65);box-shadow:0 0 0 3px rgba(195,85,246,.18)}
 .tt-view{height:138px;overflow:hidden;position:relative;
  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
-.tt-text{font-family:'JetBrains Mono',monospace;font-size:23px;line-height:46px;letter-spacing:.01em;
+.tt-text{position:relative;font-family:'JetBrains Mono',monospace;font-size:23px;line-height:46px;letter-spacing:.01em;
  color:rgba(200,200,208,.42);transition:transform .28s cubic-bezier(.22,.8,.3,1);will-change:transform}
 .tt-text .w{display:inline-block;white-space:nowrap}
 .tt-text .c{position:relative}
@@ -387,7 +387,7 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 .tt-text .c.bad{color:#ff7a93;background:rgba(255,80,110,.14);border-radius:3px}
 .tt-text .c.bad.sp{background:rgba(255,80,110,.4)}
 .tt-caret{position:absolute;left:0;top:0;width:3px;height:29px;border-radius:2px;background:#e879f9;z-index:3;
- box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 12px rgba(232,121,249,.95);transition:transform .09s ease-out;pointer-events:none;animation:ttblink 1.15s steps(1) infinite}
+ box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 12px rgba(232,121,249,.95);pointer-events:none;animation:ttblink 1.15s steps(1) infinite}
 @keyframes ttblink{0%,55%{opacity:1}56%,100%{opacity:.3}}
 .tt-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
  background:rgba(10,8,18,.72);backdrop-filter:blur(3px);border-radius:18px;color:#f6ecff;font-size:16px;font-weight:600;padding:20px;z-index:2}
@@ -475,6 +475,13 @@ body.tt-done .tt-actions{margin-top:12px}
 body.tt-done .tool-head .sub{display:none}
 body.tt-custom-open .tt-stats,body.tt-custom-open .tt-progress{display:none}
 @media(max-width:640px){body.tt-done .tt-modes,body.tt-done .tt-custom{display:none}}
+.tt-pause{text-align:center;padding:2px 0}
+body.tt-paused .tt-stats,body.tt-paused .tt-progress,body.tt-paused .disclaimer{display:none}
+.tt-pause h3{font-family:'Space Grotesk',sans-serif;font-size:19px;color:#f6ecff;margin:0 0 4px}
+.tt-pause .sub2{font-size:13px;color:var(--muted);margin:0 0 10px}
+.tt-pause .tt-rgrid{margin:8px 0 2px}
+.tt-pause .rowbtns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:13px}
+@media(max-width:640px){.tt-pause h3{font-size:17px}.tt-pause .tt-rgrid .num{font-size:16px}}
 /* focus-fade: chrome dims while typing, returns on finish/blur/Esc/hover */
 .topnav-bar,.tool-head,footer,.tt-controls,.tt-modes,.disclaimer{transition:opacity .45s ease}
 body.tt-typing .topnav-bar,body.tt-typing .tool-head,body.tt-typing footer,
@@ -491,15 +498,16 @@ body.tt-typing.tt-peek .tt-controls,body.tt-typing.tt-peek .tt-modes,body.tt-typ
 /* v21: only the typed text is Arabic/RTL; every label and control stays
    English and left-to-right, per Mohamed's device feedback. */
 body.tt-lang-ar .tt-text{direction:rtl;text-align:right;letter-spacing:0;
- font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Geeza Pro',sans-serif;
- font-size:25px;line-height:48px}
+ font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:500;
+ font-size:27px;line-height:52px}
+body.tt-lang-ar .tt-view{height:156px}
 body.tt-lang-ar .tt-text .w{unicode-bidi:isolate}
 body.tt-lang-ar .tt-text .w.num{direction:ltr;unicode-bidi:isolate}
-body.tt-lang-ar .tt-chip{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif;
+body.tt-lang-ar .tt-chip{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;
  unicode-bidi:isolate}
 body.tt-lang-ar .tt-diag{direction:ltr;text-align:left}
 body.tt-lang-ar .tt-custom textarea{direction:auto}
-@media(max-width:640px){body.tt-lang-ar .tt-text{font-size:21px;line-height:42px}
+@media(max-width:640px){body.tt-lang-ar .tt-text{font-size:23px;line-height:46px}body.tt-lang-ar .tt-view{height:92px}
  .tt-source{margin-left:auto;width:auto}}
 @media(prefers-reduced-motion:reduce){.tt-caret{animation:none}.tt-text{transition:none}
  .topnav-bar,.tool-head,footer,.tt-controls,.tt-modes,.disclaimer{transition:none}
@@ -511,7 +519,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
 <div class="page-bg" aria-hidden="true"><div class="scene"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="vignette" cx="50%" cy="45%" r="68%"><stop offset="0%" stop-color="#0a0a0f" stop-opacity="0"/><stop offset="100%" stop-color="#050508" stop-opacity="0.72"/></radialGradient></defs><rect width="1920" height="1080" fill="#0a0a0f"/><g fill="none"><path class="edge main" pathLength="100" d="M55,0 L255,215"/><path class="edge main" pathLength="100" d="M1865,0 L1665,215"/><path class="edge main" pathLength="100" d="M0,315 L115,315 L200,415 L200,585"/><path class="edge main" pathLength="100" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="edge main" pathLength="100" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="edge main" pathLength="100" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="edge dim" pathLength="100" d="M0,395 L70,395 L140,480 L140,640"/><path class="edge dim" pathLength="100" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="edge dim" pathLength="100" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="edge dim" pathLength="100" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="edge dim" pathLength="100" d="M455,905 L455,1080"/><path class="edge dim" pathLength="100" d="M1465,905 L1465,1080"/></g><g class="travel"><path class="t-under" pathLength="100" style="animation-delay:0s" d="M55,0 L255,215"/><path class="t-core" pathLength="100" style="animation-delay:0s" d="M55,0 L255,215"/><path class="t-under" pathLength="100" style="animation-delay:0s" d="M1865,0 L1665,215"/><path class="t-core" pathLength="100" style="animation-delay:0s" d="M1865,0 L1665,215"/><path class="t-under" pathLength="100" style="animation-delay:-2.25s" d="M0,315 L115,315 L200,415 L200,585"/><path class="t-core" pathLength="100" style="animation-delay:-2.25s" d="M0,315 L115,315 L200,415 L200,585"/><path class="t-under" pathLength="100" style="animation-delay:-2.25s" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="t-core" pathLength="100" style="animation-delay:-2.25s" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="t-under" pathLength="100" style="animation-delay:-4.5s" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="t-core" pathLength="100" style="animation-delay:-4.5s" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="t-under" pathLength="100" style="animation-delay:-4.5s" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="t-core" pathLength="100" style="animation-delay:-4.5s" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="t-under" pathLength="100" style="animation-delay:-6.75s" d="M0,395 L70,395 L140,480 L140,640"/><path class="t-core" pathLength="100" style="animation-delay:-6.75s" d="M0,395 L70,395 L140,480 L140,640"/><path class="t-under" pathLength="100" style="animation-delay:-6.75s" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="t-core" pathLength="100" style="animation-delay:-6.75s" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="t-under" pathLength="100" style="animation-delay:-9s" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="t-core" pathLength="100" style="animation-delay:-9s" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="t-under" pathLength="100" style="animation-delay:-9s" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="t-core" pathLength="100" style="animation-delay:-9s" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="t-under" pathLength="100" style="animation-delay:-11.25s" d="M455,905 L455,1080"/><path class="t-core" pathLength="100" style="animation-delay:-11.25s" d="M455,905 L455,1080"/><path class="t-under" pathLength="100" style="animation-delay:-11.25s" d="M1465,905 L1465,1080"/><path class="t-core" pathLength="100" style="animation-delay:-11.25s" d="M1465,905 L1465,1080"/></g><rect width="1920" height="1080" fill="url(#vignette)" pointer-events="none"/></svg></div><div class="safe-scrim"></div><div class="rails"></div></div>
 <div class="topnav-bar"><div class="topnav-inner">
 <a class="brandmark" href="index.html"><svg class="logo-art" viewBox="726 392 690 432" aria-hidden="true"><path d="M 953 757 L 948 765 L 948 798 L 950 803 L 957 808 L 992 808 L 997 806 L 1001 801 L 1002 771 L 999 759 L 992 755 L 958 755 Z M 958 761 L 992 761 L 995 764 L 996 797 L 992 802 L 958 802 L 955 800 L 954 766 Z M 820 669 L 818 676 L 818 705 L 819 710 L 823 715 L 827 717 L 866 717 L 871 714 L 873 711 L 873 672 L 867 664 L 828 663 Z M 829 669 L 863 669 L 867 672 L 867 707 L 863 711 L 830 712 L 825 708 L 825 673 Z M 757 576 L 752 584 L 752 623 L 754 628 L 759 633 L 765 635 L 800 635 L 807 632 L 812 624 L 812 585 L 810 579 L 803 574 L 794 573 L 768 573 Z M 763 580 L 798 579 L 805 583 L 806 624 L 802 628 L 765 629 L 759 625 L 758 586 Z M 879 570 L 874 575 L 871 581 L 871 635 L 874 642 L 880 647 L 888 649 L 934 649 L 943 646 L 949 639 L 950 635 L 950 580 L 947 574 L 938 568 L 883 568 Z M 882 576 L 886 574 L 936 574 L 943 579 L 944 635 L 939 641 L 932 643 L 887 643 L 879 638 L 877 635 L 877 583 Z M 823 500 L 818 508 L 818 542 L 820 547 L 824 551 L 830 553 L 863 553 L 868 551 L 874 543 L 873 507 L 870 501 L 865 498 L 827 498 Z M 828 504 L 864 504 L 867 507 L 867 543 L 865 546 L 829 547 L 825 544 L 825 507 Z M 1066 408 L 1055 411 L 1050 414 L 1042 422 L 1036 433 L 1034 441 L 1033 464 L 1034 536 L 1032 540 L 1011 540 L 1009 538 L 1009 507 L 1007 500 L 1002 495 L 995 493 L 967 494 L 966 478 L 961 468 L 957 466 L 924 466 L 918 470 L 916 474 L 916 506 L 918 510 L 923 514 L 948 516 L 949 547 L 954 554 L 962 557 L 993 557 L 994 581 L 996 590 L 1002 598 L 1008 601 L 1075 602 L 1083 599 L 1090 589 L 1091 528 L 1098 519 L 1105 517 L 1120 522 L 1232 575 L 1256 585 L 1267 591 L 1273 600 L 1272 609 L 1264 617 L 1107 689 L 1100 689 L 1096 687 L 1091 680 L 1089 628 L 1087 623 L 1082 618 L 1075 615 L 1006 617 L 998 623 L 995 630 L 995 650 L 993 660 L 955 661 L 949 669 L 948 697 L 924 699 L 918 704 L 916 710 L 916 738 L 918 744 L 928 749 L 955 749 L 961 747 L 965 742 L 966 723 L 968 721 L 999 721 L 1002 720 L 1008 714 L 1009 687 L 1011 676 L 1034 676 L 1036 706 L 1036 775 L 1038 781 L 1045 793 L 1056 801 L 1066 804 L 1079 804 L 1092 800 L 1372 638 L 1380 632 L 1387 622 L 1390 612 L 1390 598 L 1389 593 L 1384 584 L 1376 576 L 1100 418 L 1083 410 Z M 1068 414 L 1079 415 L 1091 420 L 1182 473 L 1351 568 L 1374 582 L 1378 586 L 1384 597 L 1383 616 L 1376 627 L 1367 634 L 1094 792 L 1079 798 L 1066 798 L 1056 794 L 1048 787 L 1043 778 L 1041 767 L 1041 672 L 1039 670 L 1004 670 L 1004 706 L 1002 712 L 995 716 L 961 716 L 960 739 L 954 743 L 928 743 L 922 739 L 923 708 L 926 705 L 931 704 L 948 705 L 954 703 L 954 673 L 958 667 L 1000 665 L 1000 634 L 1002 628 L 1010 622 L 1076 621 L 1083 628 L 1084 636 L 1084 675 L 1086 684 L 1096 694 L 1109 695 L 1266 623 L 1272 619 L 1279 608 L 1279 599 L 1276 592 L 1266 583 L 1111 512 L 1098 512 L 1094 514 L 1086 524 L 1085 584 L 1083 590 L 1079 594 L 1075 596 L 1040 596 L 1007 594 L 1002 589 L 1000 584 L 1000 552 L 962 551 L 957 548 L 954 542 L 954 509 L 926 509 L 922 505 L 922 475 L 925 472 L 955 472 L 959 475 L 960 478 L 961 499 L 996 499 L 1001 502 L 1003 507 L 1004 546 L 1038 545 L 1040 536 L 1040 442 L 1042 434 L 1046 427 L 1054 419 L 1062 415 Z M 952 410 L 948 416 L 949 456 L 956 461 L 997 460 L 1002 452 L 1002 417 L 999 411 L 994 408 L 956 408 Z M 957 414 L 991 413 L 995 416 L 996 452 L 993 455 L 958 455 L 955 453 L 954 418 Z" fill="#c355f6"/></svg><span><span class="bname">Elsherbiny Tools</span><br><span class="bsub">Free browser tools</span></span></a>
-<nav class="topnav"><div class="dropdown" id="toolsDropdown"><button type="button" id="toolsMenuBtn" aria-haspopup="true" aria-expanded="false">Tools<span class="caret">▾</span></button><div class="menu" role="menu" aria-label="All tools"><h4>Screen & focus</h4><a role="menuitem" href="nosleep.html" target="_blank" rel="noopener">NoSleep<span>Keeps your screen awake with one click.</span></a><a role="menuitem" href="focus-timer.html" target="_blank" rel="noopener">Focus Timer<span>Countdown, stopwatch and Pomodoro in one page.</span></a><a role="menuitem" href="white-noise.html" target="_blank" rel="noopener">White Noise<span>Real recorded sounds for sleep and focus.</span></a><h4>Writing</h4><a role="menuitem" href="word-counter.html" target="_blank" rel="noopener">Word Counter<span>Words, characters, reading time and keyword density, counted live.</span></a><a role="menuitem" href="typing-speed-test.html" target="_blank" rel="noopener">Typing Speed Test<span>Measure your typing speed and accuracy.</span></a><h4>Create & secure</h4><a role="menuitem" href="qr-code-generator.html" target="_blank" rel="noopener">QR Code Generator<span>Make a QR code that never expires.</span></a><a role="menuitem" href="password-generator.html" target="_blank" rel="noopener">Password Generator<span>Strong passwords, generated on your device.</span></a><h4>Counting</h4><a role="menuitem" href="click-counter.html" target="_blank" rel="noopener">Click Counter<span>Count clicks, speed, limits and timed rounds.</span></a><a class="all" href="tools.html">All tools →</a></div></div><button type="button" data-open-modal="faqModal">How it works &amp; FAQ</button></nav>
+<nav class="topnav"><div class="dropdown" id="toolsDropdown"><button type="button" id="toolsMenuBtn" aria-haspopup="true" aria-expanded="false">Tools<span class="caret">▾</span></button><div class="menu" role="menu" aria-label="All tools"><h4>Top tools</h4><a role="menuitem" href="typing-speed-test.html" target="_blank" rel="noopener">Typing Speed Test<span>Measure your typing speed and accuracy.</span></a><a role="menuitem" href="nosleep.html" target="_blank" rel="noopener">NoSleep<span>Keeps your screen awake with one click.</span></a><a role="menuitem" href="white-noise.html" target="_blank" rel="noopener">White Noise<span>Real recorded sounds for sleep and focus.</span></a><a role="menuitem" href="focus-timer.html" target="_blank" rel="noopener">Focus Timer<span>Countdown, stopwatch and Pomodoro in one page.</span></a><h4>Writing</h4><a role="menuitem" href="word-counter.html" target="_blank" rel="noopener">Word Counter<span>Words, characters, reading time and keyword density, counted live.</span></a><h4>Create &amp; secure</h4><a role="menuitem" href="qr-code-generator.html" target="_blank" rel="noopener">QR Code Generator<span>Make a QR code that never expires.</span></a><a role="menuitem" href="password-generator.html" target="_blank" rel="noopener">Password Generator<span>Strong passwords, generated on your device.</span></a><h4>Counting</h4><a role="menuitem" href="click-counter.html" target="_blank" rel="noopener">Click Counter<span>Count clicks, speed, limits and timed rounds.</span></a><a class="all" href="tools.html">All tools →</a></div></div><button type="button" data-open-modal="faqModal">How it works &amp; FAQ</button></nav>
 </div></div>
 
 <header class="tool-head"><h1>Typing Speed Test</h1>
@@ -557,6 +565,23 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
 <input id="ttInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
 <div class="tt-view" id="ttView"><div class="tt-text" id="ttText"></div><div class="tt-caret" id="ttCaret"></div></div>
 <div class="tt-overlay" id="ttOverlay" hidden>Click here to keep typing.<br><span style="font-weight:400;font-size:14px;color:var(--silver)">Your test is paused exactly where you left it.</span></div>
+<div class="tt-pause" id="ttPause" hidden>
+<h3>Paused — temporary analysis</h3>
+<p class="sub2">This is a snapshot so far, not your final result. The clock is stopped exactly where you left it.</p>
+<div class="tt-rgrid">
+<div class="stat"><div class="num" id="ttPTime">0s</div><div class="lab">Time typed</div></div>
+<div class="stat"><div class="num" id="ttPWpm">0</div><div class="lab">Words per minute so far</div></div>
+<div class="stat"><div class="num" id="ttPAcc">100%</div><div class="lab">Accuracy so far</div></div>
+<div class="stat"><div class="num" id="ttPTrue">100%</div><div class="lab">True accuracy so far</div></div>
+<div class="stat"><div class="num" id="ttPTypos">0</div><div class="lab">Typos so far</div></div>
+<div class="stat"><div class="num" id="ttPChars">0</div><div class="lab">Characters typed</div></div>
+</div>
+<div class="tt-diag" id="ttPauseDiag" aria-label="Temporary measured weak patterns so far"></div>
+<div class="rowbtns">
+<button type="button" class="btn primary small" id="ttResume">Resume</button>
+<button type="button" class="btn ghost small" id="ttFinishNow">Finish now</button>
+</div>
+</div>
 <div class="tt-results" id="ttResults" hidden>
 <div class="big"><span id="ttRWpm">0</span></div><div class="biglab" id="ttBigLab">Words per minute</div>
 <div class="tt-rgrid">
@@ -577,11 +602,13 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
 <div class="tt-actions">
 <button type="button" class="btn primary small" id="ttDrill" hidden>Practice these patterns</button>
 <button type="button" class="btn primary small" id="ttRetest" hidden>Retest</button>
+<button type="button" class="btn primary small" id="ttPauseBtn" hidden>Pause</button>
+<button type="button" class="btn ghost small" id="ttStopBtn" hidden>Finish now</button>
 <button type="button" class="btn primary small" id="ttRestart">Restart</button>
 <button type="button" class="btn ghost small" id="ttExit" hidden>Exit practice</button>
 <button type="button" class="btn ghost small" id="ttNew">New text</button>
 <button type="button" class="btn ghost small" id="ttGen" hidden>Use generated text</button>
-<span class="tt-hint" id="ttShortcut">Shortcut: Tab then Enter restarts. Esc resets.</span>
+<span class="tt-hint" id="ttShortcut">Shortcut: Tab then Enter restarts. Esc pauses or resumes.</span>
 </div>
 <p class="disclaimer"><span id="ttSessionBar">Progress is kept only for this browser session and clears when it ends. Your typing is never uploaded or tracked.</span> <button type="button" class="tt-clearbtn" id="ttClearSession" hidden>Clear session progress</button></p>
 </section></main>
@@ -593,7 +620,9 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
 <button type="button" class="modal-close" data-close-modal aria-label="Close and return to the page">✕</button></div>
 <div class="modal-body"><h3>How to use the Typing Speed Test</h3>
 <p>Just start typing — there is no start button and nothing to click first. The test is 60 seconds by default (you can pick 15, 30 or 120 instead), and the countdown begins with your first character, not before. Correct characters light up, mistakes turn red, and the caret shows where you are. When the time runs out, your result appears in the same box: words per minute, accuracy, true accuracy, typos, correct and incorrect characters, how steady your pace was, and the weak keys and pairs measured from that test.</p>
-<p><strong>Restart</strong> runs the same text again so you can compare honestly. <strong>New text</strong> loads a different paragraph. Switching duration resets the test. Keyboard shortcut: press Tab then Enter to restart, or Esc to reset.</p>
+<p><strong>Restart</strong> runs the same text again so you can compare honestly. <strong>New text</strong> loads a different paragraph. Switching duration resets the test. Keyboard shortcut: press Tab then Enter to restart, or Esc to pause and resume.</p>
+<p class="q">Can I pause and look at how I am doing?</p>
+<p>Yes. While a test is running, press <strong>Pause</strong> (or Esc). The clock stops exactly where it is and you get a temporary analysis: time typed, speed, accuracy, true accuracy, typos and the weak patterns measured so far. It is a snapshot, not a final result, and nothing is recorded while you are paused. <strong>Resume</strong> continues the same test, same text, same place, with no time jump. <strong>Finish now</strong> ends the test early and shows full results for the part you typed.</p>
 <h3>How is words per minute worked out?</h3>
 <p>One word counts as five correct characters, including spaces. Your speed is (correct characters ÷ 5) ÷ minutes typed. Only characters that are correct at the end count toward speed, so fixing a mistake with backspace helps your score, exactly like real typing.</p>
 <p class="q">How is accuracy worked out?</p>
@@ -620,7 +649,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
 <p>To let you compare tests while you practice, this page keeps a small session summary on your device: each test's speed, accuracy, true accuracy, typo count, duration and measured weak-pattern counts, plus practice differences and your chosen duration and Numbers/Punctuation switches. It survives refreshing the page, visiting another tool, and closing and reopening this tab, but only within the same browser session. When the browser session ends and you come back, it starts clean. There are no records, streaks or history, and nothing is kept between browser sessions on purpose.</p>
 <p>How it works, plainly: a session cookie with a fixed value (the same for everyone, containing no identifier and none of your progress) tells the page whether this is still the same browser session. The summary itself is held in a temporary cache in your browser and is never sent anywhere. The text you type is never stored in that cache and never leaves this page. One honest limitation: after you close the browser, the cached summary physically remains in the browser's local storage on your device until your next visit to Elsherbiny Tools detects the new session and deletes it, because no web page can run code after the browser has closed. You can delete it yourself at any time with "Clear session progress" under the test, or by clearing site data in your browser. If your browser blocks cookies, the summary falls back to this tab only: it survives a refresh, but closing the tab loses it.</p>
 <p class="q">Can I type in Arabic?</p>
-<p>Yes. Choose <strong>العربية</strong> next to the other switches and only the text you type becomes Arabic: real, meaningful Arabic sentences about everyday things — the sky, nature, work, the city, the sea and the seasons — read right to left with the letters joined as they should be. Every label, button and result stays in English. There is no tashkeel (diacritics) in the sentences, and matching is strict: ة and ه are different keys, and ي and ى are different keys, exactly as they are on the keyboard — the test never silently treats them as the same. Each sentence keeps its full stop, because a real sentence needs one; the Punctuation switch does not remove it in Arabic mode. Numbers, when the Numbers switch is on, appear as Western digits (0-9) between sentences, kept in the correct order. Speed is worked out the same way: (correct characters ÷ 5) ÷ minutes. Your language choice is kept only for this browser session, like the other switches. Custom text works in Arabic too, with the same memory-only privacy.</p>
+<p>Yes. Choose <strong>العربية</strong> next to the other switches and only the text you type becomes Arabic: real, plain Arabic sentences in everyday Egyptian wording about simple things — the sky, nature, work, the city, the sea and the seasons — read right to left with the letters joined as they should be. Every label, button and result stays in English. There is no tashkeel (diacritics) in the sentences, and matching is strict: ة and ه are different keys, and ي and ى are different keys, exactly as they are on the keyboard — the test never silently treats them as the same. Each sentence keeps its full stop, because a real sentence needs one; the Punctuation switch does not remove it in Arabic mode. Numbers, when the Numbers switch is on, appear as Western digits (0-9) between sentences, kept in the correct order. Speed is worked out the same way: (correct characters ÷ 5) ÷ minutes. Your language choice is kept only for this browser session, like the other switches. Custom text works in Arabic too, with the same memory-only privacy.</p>
 <p class="q">Is my typing sent anywhere?</p>
 <p>No. The whole test runs in this page, on your device. Nothing you type is uploaded or tracked, and the session summary described above never leaves your browser.</p></div>
 <div class="modal-foot"><button type="button" class="btn primary small" data-close-modal>Back to the page</button></div>
@@ -853,7 +882,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
      startAt=0,elapsedBefore=0,raf=0,totalKeys=0,correctKeys=0,
      samples=[],lastSampleSec=-1,tabArmed=false,focused=false,
      keyLog=[],mode='test',baseline=null,drillTargets=null,lastDelta=null,graphBuckets=[],
-     textSource='generated',customText='',genText='',optNumbers=false,optPunct=false,lang='en',composing=false; /* in-memory only: {t,pos,expected,typed,ok,corrected} + backspaces */
+     textSource='generated',customText='',genText='',optNumbers=false,optPunct=false,lang='en',composing=false,manualPaused=false,earlyFinish=false; /* in-memory only: {t,pos,expected,typed,ok,corrected} + backspaces */
 
  function T(en,ar){return en;} /* v21: UI always English; only typed text is Arabic */
  function randWord(){var pool=lang==='ar'?AR_WORDS:WORDS;
@@ -984,7 +1013,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
  'about above across act action active actual add afraid after again age agency agent agree ahead air album allow almost alone along already also alter always amount analysis ancient anger angle animal announce annual another answer any apart apple apply approach april area argue arise arm army around arrive arrow article artist ask asleep aspect assess asset assign assist assume assure attach attack attempt attend attract audience author autumn average avoid awake award aware awful baby back badge balance ball band bank bar bare bargain barn base basic basket battle bay beach beam bear beat beauty become bed bee beef before begin behave behind belief bell belong below belt bench bend benefit beside best bet better beyond bicycle bid big bill bird birth bit bite black blade blame blank blast bleed bless blind block blood blow blue board boat body boil bold bolt bomb bond bone book boost border borrow boss bother bottle bottom bounce box brain branch brave bread break breath breeze brick bridge brief bright bring broad broken brother brown brush bubble budget build bullet bundle burden burn burst bury bus bush business busy butter button buyer cable cage cake calculate calm camera camp campaign campus cancel cancer candle canvas capable capital captain capture carbon card care career carpet carry cart case cash cast castle casual catch cattle cause cease ceiling celebrate cell center century certain chain chair chalk chance change channel chapter charge chart chase cheap check cheese chemical chest chicken chief child choice choose church circle citizen civil claim class classic clean clear clerk clever click client climate climb clock close cloth cloud coach coast code coffee coin cold collapse colleague collect college color column combat come comfort comic command comment common company compare compete complete complex compose computer concept concern concert condition conduct conference confidence confirm conflict connect consent consist constant consult contact contain content contest context control convert cook cool cope copy core corn correct cost cotton couch count county couple course court cousin cover crack craft crash crazy cream create credit creek crew crime crisis critic crop cross crowd crucial cruel crush cry culture cup cure curious current curtain curve custom cycle daily damage dance danger dare dark data date daughter dawn dead deal dear death debate debt decade decide declare decline decorate decrease deep deer defeat defend define degree delay deliver demand dense dentist deny depart depend deposit depth deputy derive describe desert design desk despite detail detect develop device diagram dialogue diamond diary dice diet differ digital dinner direct dirt dirty discover discuss disease dish dismiss display distance distant ditch dive divide doctor dog dollar domain donate door dose double doubt dove down dozen draft drag drama draw dream dress drift drill drink drive drop drum dry duck due dull dump dust duty each eager ear early earn earth ease east easy eat echo edge edit educate effort egg either elbow elder elect elegant element elephant else email embark emerge emotion employ empty enable encounter end enemy energy engine english enhance enjoy enough ensure enter entire entry envelope episode equal equip error escape essay estate ethic evening event every exact exam example exceed exchange excite excuse exercise exhibit exist exit expect expense expert explain explode export expose express extend extra eye fabric face factor factory fade fail fair faith fall false fame family famous fancy farm fashion fat fate father fault favor fear feather feature february federal fee feed feel fellow fence festival fetch fever fiber fiction field fierce figure file fill film final finance find fine finger finish fire firm first fish fit fitness fix flag flame flash flat flavor flee fleet flesh flight float flock flood floor flour flow fluent fluid flush focus fog fold folk follow fond food fool foot force forest forget fork formal format former fortune forward found frame free freeze frequent fresh friend frog front frost fruit fuel full fun fund funny furniture further future gain galaxy gallery game gap garage garden garlic garment gas gate gather gaze gear gender general genius genre gentle genuine gesture ghost giant gift ginger giraffe girl give glad glance glass glide glimpse globe glory glove goal goat gold golf good govern grab grace grade grain grand grant grape graph grasp grass grateful grave gray great green greet grief grin grip grocery ground group grow guard guess guest guide guilty guitar habit hair half hall hand handle hang happen happy harbor hard harm harvest hat have hazard head health hear heart heat heaven heavy height helicopter hello helmet help hence herb here hero hidden high highway hill hint hire history hit hobby hockey hold hole holiday hollow home honest honor hope horn horror horse hotel hour house hover hub huge human humor hunt hurry hurt husband icon idea ideal identify idle ignore image imagine immense impact impose improve impulse inch include income indeed index indoor infant influence inform ingredient initial inject injury inner input inquiry insect inside insist inspect inspire install instance instant instead insult intact intake integer intend intense interact interest internal interpret interrupt interval interview into invent invest invite involve iron island issue item jacket january jazz jealous jeans jelly jewel job join joke journal journey joy judge juice jump jungle junior junk just keen keep kernel kettle key kick kid kind kingdom kiss kitchen knee knife knock know label labor lack ladder lady lake lamp land lane language large laser last late laugh laundry lava law lawn lawsuit layer lazy lead leaf league lean learn least leather leave lecture left leg legal leisure lemon lend length lens lesson letter level liberal library license lid life lift light like limb limit line link lion liquid list listen little live load loan local locate lock logic lonely long look loose lord lose loss lot loud lounge love lower loyal luck luggage lunch luxury lyric machine mad magic magnet maid mail main major make manage manner mansion manual maple marble march margin marine mark market marriage mask mass master match material math matter maximum maybe meal mean measure meat mechanism media medical medium meet member memory mental mention menu mercy mere merit merry metal method middle might mild mile milk mill mind mine minor minute mirror miss mistake mix mobile model modern modest moment monitor month mood moon moral more moreover morning most mother motion motor mount mouse mouth move movie much mud muscle museum music must mutual myself mystery myth nail naked name narrow nasty nation native natural near neat necessary neck need negative neglect negotiate neighbor neither nerve nest net network never new news next nice night noble noise none noodle noon nor normal north nose notable note nothing notice notion novel now nuclear number nurse nut oak obey object obscure observe obtain obvious occasion occupy occur ocean odd offer office often oil old olive once one onion online only open opera opinion opponent oppose option orange orbit orchard order organ origin other ought ounce outcome outdoor outer output outside oven over overall overcome owe own owner oxygen oyster pace pack page pain paint pair palace palm panda panel panic paper parade parcel pardon parent park part partner party pass past patch path patient pattern pause pay peace peach peak peanut pear peasant peculiar peel peer pen penalty pencil people pepper perfect perform perhaps period permanent permit person pet phase phone photo phrase physical piano pick picnic picture piece pig pigeon pill pilot pine pink pipe pitch place plain plan plane planet plant plastic plate play please pleasure plenty plot plus pocket poem poet point polar police policy polish polite poll pond pool popular portion pose position possess post potato potential pound pour powder power praise predict prefer premise prepare presence present president press pressure pretend pretty prevent price pride priest primary prime prince print prior prison private prize problem proceed process produce product profit program project promise prompt proof proper property propose prospect protect proud prove provide public pudding pull pulp pulse pump pupil purchase pure purple purpose push put puzzle qualify quality quantity quarter queen question quick quiet quit quite quota quote rabbit race rack radar radio rail rain raise rally ramp ranch random range rapid rare rate rather raw reach react read ready real realm rear reason rebel recall receive recent recipe record recycle reduce refer reflect reform refuse regard region register regret regular reject relate relax release relief rely remain remark remember remind remote remove render rent repair repeat replace reply report represent request rescue research resemble reserve resist resource respect respond rest restore result retain retire return reveal revenue review reward rhythm rib ribbon rice rich rid ride rifle right rigid ring riot ripe rise risk rival river road roast robot rock rocket role roll roof rookie room root rope rose rough round route royal rub rude rug rule run rural rush sad safe sail salad salary sale salt same sample sanction sand satisfy sauce save say scale scan scare scene schedule scheme scholar school science scissors score scout scrap screen script sea search season seat second secret section secure seed seek seem segment select sell seminar senior sense sentence separate series serious serve session set settle seven several severe sew shade shadow shake shallow share sharp sheep sheet shelf shell sheriff shield shift shine ship shirt shock shoe shoot shop short shot should shoulder shout show shower shut shy sick side sigh sight sign signal silence silk silly silver similar simple since sing single sink sir sister site six size ski skill skin skirt sky slave sleep slice slide slight slim slip slope slow small smart smell smile smoke smooth snake snap snow soap soccer social sock soda soft solar soldier solid solve some song soon sophisticated sorry sort soul sound soup source south space spare spark speak special species speech speed spell spend sphere spill spin spirit split sponsor spoon sport spot spray spread spring square squeeze stability stable stadium staff stage stair stake stamp stand star stare start state station status stay steady steal steam steel steep steer stem step stick still stir stock stomach stone stop store storm story stove straight strain strange strap strategy stream street strength stress stretch strict strike string strip stroke strong structure struggle student studio study stuff style subject submit substance succeed such sudden suffer sugar suggest suit summer sun super supply support suppose supreme sure surface surgery surprise surround survey survive suspect sustain swallow swear sweat sweep sweet swim swing switch sword symbol symptom system table tackle tail take tale talent talk tall tank tap tape target task taste tax tea teach team tear technical teen telephone telescope tell temper temple tempo tenant tend tennis tension tent term terrible test text thank theater their theme theory therapy there thick thief thin thing think third thorough thought thousand threat three throat through throw thumb thursday ticket tide tidy tie tight tile till timber time tin tiny tip tire title toast today toddler toe together toilet token tomato tomorrow tone tongue tonight tool tooth top topic toss total touch tough tour toward towel tower town toy trace track trade traffic trail train transfer transform transit translate transmit transport travel tray treat treaty tree trend trial tribe trick trigger trim trip troop trouble truck true truly trunk trust truth try tube tuition tumble tune tunnel turkey turn tutor twelve twenty twice twin two type typical ugly ultimate umbrella unable unaware uncle under undo uniform union unique unit universe unknown unlock until unusual update upgrade upon upper upset urban urge usage use used useful usual utility vacant vacuum vague valid valley valve van various vary vast vegetable vehicle velvet vendor venture venue verb verdict version very vessel veteran via vibrant victory video view village vintage violin virtual virus visible vision visit visual vital vivid vocal voice volcano volume vote voyage wage waist wait wake walk wall wander want war warm warn wash waste watch water wave way weak wealth weapon wear weather weave wedding week weigh welcome welfare west wet whale what wheat wheel when where while whip whisper white whole whose wide wife wild will win wind window wine wing winner winter wipe wire wisdom wise wish with withdraw witness wolf woman wonder wood wool word work world worry worth would wound wrap wrist write wrong yard year yellow yesterday yield yoga young youth zebra zero zone zoom').split(' ');
  WORDS=Array.from(new Set(WORDS.filter(function(w){return /^[a-z]+$/.test(w);})));
  var AR_WORDS=Array.from(new Set(('انا انت هو هي احنا انتو هم ده دي دول اللي في من على الى عن مع عند بعد قبل دلوقتي النهاردة بكرة امبارح الصبح بالليل الظهر العصر المغرب العشا عايز عايزة رايح رايحة جاي جاية بيحب بتحب بيشتغل بتشتغل بياكل بيشرب بينام بيصحى بيكتب بيقرا بيسمع بيتكلم بيفكر بيعرف بيشوف بيسافر بيرجع بيروح بييجي بيت شقة اوضة مطبخ حمام باب شباك شارع مدينة قرية بلد مصر القاهرة اسكندرية جيزة منصورة طنطا اسيوط سوهاج اقصر اسوان بحر نيل نهر شمس قمر سما ارض هوا مطر كتاب قلم ورقة مدرسة جامعة كلية طالب طالبة مدرس مهندس دكتور محامي سواق عامل موظف مدير صاحب صاحبة اخ اخت اب ام ابن بنت عيلة ناس راجل ست ولد بنت اكل عيش رز لحمة فراخ سمك خضار فاكهة تفاح موز برتقال عنب بطيخ مانجا شاي قهوة عصير مية لبن سكر ملح جبنة بيض عسل زيت سمنة عربية اتوبيس قطر مترو طيارة عجلة موتوسيكل تاكسي محطة مطار مينا كوبري طريق ميدان سوق محل دكان صيدلية مستشفى بنك مكتب شركة مصنع مزرعة حديقة وقت ساعة دقيقة ثانية يوم اسبوع شهر سنة عمر لحظة بداية نهاية اول اخر جديد قديم كبير صغير طويل قصير سريع بطيء سهل صعب حلو وحش جميل قوي ضعيف شغل فلوس مرتب سعر غالي رخيص ببلاش كتير قليل اكتر اقل احسن افضل مهم ضروري ممكن لازم المفروض يعني عشان لان بس كمان برضه اوي خالص شوية حبة كلام صوت لغة عربي انجليزي فرنساوي سؤال جواب فكرة حكاية خبر معلومة درس امتحان نتيجة نجاح فشل حلم هدف خطة مشروع شغلانة مهنة حرفة صنعة حب قلب روح نفس عقل جسم صحة مرض تعب راحة نوم حلم خوف فرح حزن ضحك دمعة ابتسامة صبر امل سلام كرم اخلاق كمبيوتر موبايل انترنت موقع صفحة صورة فيديو اغنية فيلم مسلسل لعبة سرعة دقة كتابة لوحة مفاتيح حرف كلمة جملة نص تدريب اختبار نتيجة مقارنة تحسين غلطة صح غلط تركيز انتباه ذاكرة عادة ممارسة شمال جنوب شرق غرب فوق تحت قدام ورا جنب برة جوة بعيد قريب هنا هناك فين امتى ازاي ليه مين ايه كام انهي بحب عاوز نفسي ياريت معلش شكرا اهلا وسهلا صباح الخير مساء النور تصبح على خير الحمد لله ان شاء الله بسم الله ما شاء الله قهوة بلدي كشري فول طعمية ملوخية محشي فتة كبدة حواوشي بسبوسة كنافة ام علي رز بلبن شربات تمر هندي سوبيا عرقسوس نيل ورد ياسمين فل نعناع ريحان شجرة نخلة قمح قطن برسيم درة قصب بنجر طماطم بطاطس بصل توم فلفل خيار جزر خس بقدونس كزبرة شبت').split(' ')));
- var AR_SENTENCES=["تشرق الشمس كل صباح فوق المدينة وتبدأ الحركة في الشوارع بهدوء", "يحب الناس الجلوس قرب البحر وقت الغروب لأن الهواء يكون لطيفا والمنظر جميلا", "في الصيف تطول ساعات النهار ويخرج الأطفال للعب في الحدائق بعد العصر", "عندما يهطل المطر في الشتاء تصبح رائحة الأرض جميلة ويشعر الجميع بالانتعاش", "يعمل النجار في ورشته الصغيرة ويصنع أبوابا وطاولات من خشب قوي", "تذهب سارة إلى عملها مبكرا كل يوم وتشرب قهوتها وهي تقرأ الأخبار", "في المكتبة كتب كثيرة عن التاريخ والعلوم وقصص ممتعة للقراء من كل الأعمار", "يزرع الفلاح القمح والخضار في أرضه وينتظر موسم الحصاد بصبر وأمل", "تسير السفن الكبيرة في البحر ببطء وتحمل البضائع من مدينة إلى أخرى", "في الربيع تتفتح الزهور الملونة وتمتلئ الحدائق برائحة الياسمين والورد", "يحب أحمد المشي على كورنيش النيل في المساء لأن الجو يكون هادئا ومريحا", "تعلم الكتابة بسرعة يحتاج إلى تدريب يومي وصبر طويل وتركيز مستمر", "عندما ننظم وقتنا جيدا ننجز أعمالنا بهدوء ونجد وقتا للراحة والقراءة", "في السوق القديم محلات صغيرة تبيع العطور والتوابل والأقمشة الملونة", "تطير الطيور في السماء وقت الصباح وتبحث عن طعامها بين الأشجار الخضراء", "في الخريف تتساقط أوراق الشجر وتتغير ألوانها إلى الأصفر والبرتقالي", "يعمل المهندس مع فريقه على بناء جسر جديد يربط بين ضفتي النهر", "تحب الأسرة تناول الفطور معا يوم الجمعة ثم تخرج في نزهة قصيرة", "عندما نسافر بالقطار نشاهد الحقول الخضراء والقرى الصغيرة من النافذة", "في المدرسة يتعلم الأطفال القراءة والكتابة والحساب ويلعبون مع أصدقائهم", "يقف الصياد قرب الشاطئ منذ الفجر وينتظر أن تمتلئ شبكته بالسمك", "تصبح المدينة هادئة بعد منتصف الليل وتقل حركة السيارات في الشوارع", "في الصحراء تمتد الرمال الذهبية بعيدا وتلمع تحت ضوء الشمس القوي", "تحمل الرياح رائحة البحر إلى البيوت القريبة من الشاطئ في أيام الصيف", "يعتني البستاني بالأشجار كل أسبوع ويسقي الزهور في الصباح الباكر", "عندما تقرأ كتابا جيدا تسافر بعقلك إلى أماكن بعيدة دون أن تتحرك", "في الحي القديم بيوت حجرية جميلة وأزقة ضيقة تحكي قصصا من الماضي", "يستيقظ الخباز قبل الفجر ليجهز الخبز الطازج لأهل الحي كل صباح"];
+ var AR_SENTENCES=["الشمس بتطلع كل يوم الصبح وبتنور المدينة كلها", "الناس بتحب تقعد جنب البحر وقت الغروب", "في الصيف النهار بيبقى طويل والجو بيبقى حر", "لما المطر بينزل في الشتا ريحة الأرض بتبقى حلوة", "النجار بيشتغل في ورشته وبيعمل أبواب وترابيزات خشب", "سارة بتروح شغلها بدري كل يوم وبتشرب قهوتها في الطريق", "في المكتبة كتب كتير عن التاريخ والعلوم والقصص", "الفلاح بيزرع القمح والخضار في أرضه وبيستنى الحصاد", "السفن الكبيرة بتمشي في البحر وبتشيل بضايع من بلد لبلد", "في الربيع الورد بيفتح والجناين بتبقى مليانة ألوان", "أحمد بيحب يمشي على كورنيش النيل بالليل", "تعلم الكتابة بسرعة محتاج تدريب كل يوم وصبر", "لما بننظم وقتنا بنخلص شغلنا وبنلاقي وقت للراحة", "في السوق القديم محلات صغيرة بتبيع عطور وتوابل وهدوم", "العصافير بتطير في السما الصبح وبتبحث عن أكلها", "في الخريف ورق الشجر بيقع ولونه بيتغير", "المهندس بيشتغل مع فريقه على كوبري جديد فوق النهر", "العيلة بتحب تفطر مع بعض يوم الجمعة وبعدين تخرج تتمشى", "لما بنسافر بالقطر بنشوف الغيطان والقرى من الشباك", "الأطفال بيتعلموا القراية والكتابة والحساب في المدرسة", "الصياد بيقف جنب الشط من الفجر وبيستنى السمك", "المدينة بتبقى هادية بعد نص الليل والعربيات بتقل", "في الصحرا الرمل الدهبي بيلمع تحت نور الشمس", "الهوا بيجيب ريحة البحر للبيوت القريبة من الشط", "الجنايني بيسقي الورد والشجر كل يوم الصبح بدري", "لما بتقرا كتاب حلو بتسافر بعقلك لأماكن بعيدة", "في الحي القديم بيوت حجر وشوارع ضيقة وحكايات كتير", "الخباز بيصحى قبل الفجر عشان يجهز العيش الطازة", "القهوة على النار وريحتها مالية البيت كله", "الولد بيركب العجلة وبيروح بيها لحد آخر الشارع"];
  function generateTextAr(){
    /* v21: real meaningful sentences only (Mohamed's feedback) — never
       random Arabic words. Shuffle the sentence bank and join enough
@@ -1117,8 +1146,8 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
      '<polyline fill="none" stroke="#c355f6" stroke-width="2.5" stroke-linejoin="round" points="'+pts.join(' ')+'"/></svg>';
    el.hidden=false;
  }
- function renderDiagnosis(){
-   var d=diagnose(),el=$('ttDiag');
+ function renderDiagnosis(el){
+   var d=diagnose();el=el||$('ttDiag');
    if(!d.enough){
      el.innerHTML='<h3>'+T('Measured from this test','مقاس من هذا الاختبار')+'</h3><p class="empty">'+T('Not enough data in this test to measure weak patterns. Type at least 30 characters and the patterns will show here.','لا توجد بيانات كافية في هذا الاختبار لقياس الأنماط الضعيفة. اكتب 30 حرفًا على الأقل وستظهر الأنماط هنا.')+'</p>';
      return d;
@@ -1140,29 +1169,34 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    $('ttAcc').textContent=s.acc+'%';
    $('ttOk').textContent=s.ok;
    $('ttBad').textContent=s.bad;
+   var showPause=started&&!finished;
+   $('ttPauseBtn').hidden=!showPause||manualPaused;
+   $('ttStopBtn').hidden=!showPause;
    $('ttBar').style.width=(mode==='drill'?(chars.length?pos/chars.length*100:0):(started?Math.min(100,elapsedMs()/(duration*1000)*100):0))+'%';
  }
  function placeCaret(){
    var c=chars[Math.min(pos,chars.length-1)];if(!c)return;
+   /* v22 root-cause fix for the row-4 slip: the caret now lives INSIDE
+      the scrolling text element, so the line-scroll transform moves
+      text and caret together, identically, every frame. Before, the
+      caret was a sibling positioned from a rect read before the
+      .28s text transition ran, with its own .09s transition, so on
+      line scrolls it lagged/slipped below the line until the next
+      keystroke re-placed it. Coordinates are in text space
+      (offsetLeft/offsetTop), no transition on the caret itself. */
+   if(caret.parentNode!==textEl)textEl.appendChild(caret);
    var lineH=parseFloat(getComputedStyle(textEl).lineHeight)||46;
    var line=Math.round(c.offsetTop/lineH);
    var shift=Math.max(0,line-1)*lineH;
    textEl.style.transform='translateY('+(-shift)+'px)';
-   /* v21: position from the character's rendered box, not offsetTop+7
-      (which hung the caret ~50% below the glyphs). Caret height tracks
-      the font size and its centre matches the glyph box centre, in
-      English and Arabic, desktop and mobile. In Arabic the bar sits
-      just inside the character's right edge so the view never clips it
-      (previously only its glow showed at the right edge). */
-   var r=c.getBoundingClientRect(),v=view.getBoundingClientRect();
    var fs=parseFloat(getComputedStyle(textEl).fontSize)||23;
    var h=Math.round(fs*1.22);
    caret.style.height=h+'px';
    var cx;
-   if(lang==='ar')cx=(pos>=chars.length?r.left-v.left:r.right-v.left-3);
-   else cx=(pos>=chars.length?r.right-v.left-3:r.left-v.left);
-   cx=Math.max(0,Math.min(cx,v.width-3));
-   var cy=(r.top-v.top)+(r.height-h)/2;
+   if(lang==='ar')cx=(pos>=chars.length?c.offsetLeft:c.offsetLeft+c.offsetWidth-3);
+   else cx=(pos>=chars.length?c.offsetLeft+c.offsetWidth-3:c.offsetLeft);
+   cx=Math.max(0,Math.min(cx,textEl.clientWidth-3));
+   var cy=c.offsetTop+((c.offsetHeight||lineH)-h)/2;
    caret.style.transform='translate('+cx+'px,'+cy+'px)';
  }
  function updateFade(){
@@ -1177,7 +1211,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    else if(newText===true){textSource='generated';genText=generateText();text=genText;}
    else if(textSource==='custom'&&customText){text=customText;}
    else{if(!genText)genText=generateText();text=genText;textSource='generated';}
-   pos=0;started=false;finished=false;
+   pos=0;started=false;finished=false;manualPaused=false;earlyFinish=false;document.body.classList.remove('tt-paused');$('ttPause').hidden=true;
    startAt=0;elapsedBefore=0;totalKeys=0;correctKeys=0;samples=[];lastSampleSec=-1;keyLog=[];
    document.body.classList.remove('tt-done');input.value='';lastVal='';results.hidden=true;view.hidden=false;overlay.hidden=true;
    $('ttGraph').hidden=true;$('ttDelta').hidden=true;graphBuckets=[];
@@ -1228,10 +1262,12 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
      x.classList.toggle('on',+x.getAttribute('data-dur')===duration);});
    reset(null,baseline.text);focusInput();
  }
- function finish(){
+ function finish(early){
+   if(early)earlyFinish=true;
+   manualPaused=false;document.body.classList.remove('tt-paused');$('ttPause').hidden=true;
    finished=true;cancelAnimationFrame(raf);raf=0;
    document.body.classList.remove('tt-typing','tt-peek');
-   if(mode==='drill'||pos>=chars.length)elapsedBefore=elapsedMs();
+   if(earlyFinish||mode==='drill'||pos>=chars.length)elapsedBefore=elapsedMs();
    else elapsedBefore=duration*1000;
    startAt=0;
    var s=stats();
@@ -1298,10 +1334,34 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    }
    $('ttRSum').textContent=mode==='drill'
      ?T('Practice complete · ','اكتمل التدريب · ')+(s.ok+s.bad)+T(' characters typed · retest at the same duration to measure the difference.',' حرفًا · أعد الاختبار بنفس المدة لقياس الفرق.')
-     :(textSource==='custom'?T('Custom text','نص مخصص'):T('Generated text','نص مولد'))+' · '+duration+T('-second test · ',' ثانية · ')+(s.ok+s.bad)+T(' characters typed · press Tab then Enter to try again.',' حرفًا · اضغط Tab ثم Enter للمحاولة مرة أخرى.');
+     :(textSource==='custom'?T('Custom text','نص مخصص'):T('Generated text','نص مولد'))+' · '+duration+T('-second test · ',' ثانية · ')+(s.ok+s.bad)+T(' characters typed',' حرفًا')+(earlyFinish?' · finished early after '+Math.round(elapsedMs()/1000)+' seconds':'')+T(' · press Tab then Enter to try again.',' · اضغط Tab ثم Enter للمحاولة مرة أخرى.');
    document.body.classList.add('tt-done');view.hidden=true;results.hidden=false;overlay.hidden=true;
    stateEl.textContent=mode==='drill'?T('Practice done. Retest, practice again, or exit.','انتهى التدريب. أعد الاختبار أو تدرب مرة أخرى أو اخرج.'):T('Done. Restart, or load a new text.','انتهى. ابدأ من جديد أو حمّل نصًا جديدًا.');
    paint();
+ }
+ function pauseTest(){
+   if(!started||finished||manualPaused)return;
+   manualPaused=true;document.body.classList.add('tt-paused');
+   elapsedBefore=elapsedMs();startAt=0;cancelAnimationFrame(raf);raf=0;
+   document.body.classList.remove('tt-typing','tt-peek');
+   var s=stats();
+   $('ttPTime').textContent=Math.round(elapsedMs()/1000)+'s';
+   $('ttPWpm').textContent=s.wpm;
+   $('ttPAcc').textContent=s.acc+'%';
+   $('ttPTrue').textContent=s.trueAcc+'%';
+   $('ttPTypos').textContent=s.typos;
+   $('ttPChars').textContent=pos;
+   renderDiagnosis($('ttPauseDiag'));
+   view.hidden=true;overlay.hidden=true;$('ttPause').hidden=false;
+   stateEl.textContent='Paused. Temporary analysis — resume when you are ready.';
+   paint();
+ }
+ function resumeTest(){
+   if(!manualPaused)return;
+   manualPaused=false;document.body.classList.remove('tt-paused');$('ttPause').hidden=true;view.hidden=false;
+   placeCaret();focusInput();
+   if(started&&!finished){startAt=performance.now();raf=requestAnimationFrame(tick);}
+   stateEl.textContent='Typing…';paint();updateFade();
  }
  function tick(){
    if(!started||finished)return;
@@ -1316,7 +1376,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    raf=requestAnimationFrame(tick);
  }
  function typeChar(ch){
-   if(finished||pos>=chars.length)return;
+   if(finished||manualPaused||pos>=chars.length)return;
    if(!started)begin();
    totalKeys++;
    var ok=ch===text[pos];
@@ -1328,7 +1388,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    if(pos>=chars.length)finish(); /* drill + custom text end on completion */
  }
  function backspace(){
-   if(finished||pos===0)return;
+   if(finished||manualPaused||pos===0)return;
    pos--;chars[pos].classList.remove('ok','bad');
    keyLog.push({type:'backspace',t:elapsedMs(),pos:pos});
    for(var i=keyLog.length-2;i>=0;i--){
@@ -1381,11 +1441,11 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
  box.addEventListener('touchend',function(){focusInput();},{passive:true});
  input.addEventListener('focus',function(){
    focused=true;box.classList.add('focused');overlay.hidden=true;updateFade();
-   if(started&&!finished&&!startAt){startAt=performance.now();raf=requestAnimationFrame(tick);}
+   if(started&&!finished&&!startAt&&!manualPaused){startAt=performance.now();raf=requestAnimationFrame(tick);}
  });
  input.addEventListener('blur',function(){
    focused=false;box.classList.remove('focused');updateFade();
-   if(started&&!finished){
+   if(started&&!finished&&!manualPaused){
      elapsedBefore=elapsedMs();startAt=0;cancelAnimationFrame(raf);raf=0;
      overlay.hidden=false;stateEl.textContent='Paused. Click the text or just start typing to continue.';
    }
@@ -1406,14 +1466,14 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    var tag=e.target&&e.target.tagName;
    var inControl=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='BUTTON'||
      (e.target&&e.target.isContentEditable);
-   if(!inControl&&!finished&&e.key&&e.key.length===1&&
+   if(!inControl&&!finished&&!manualPaused&&e.key&&e.key.length===1&&
       !e.ctrlKey&&!e.metaKey&&!e.altKey){
      e.preventDefault();focusInput();typeChar(e.key);return;
    }
    if(e.key==='Tab'&&focused){tabArmed=true;setTimeout(function(){tabArmed=false;},600);return;}
    if(e.key==='Enter'&&tabArmed){e.preventDefault();tabArmed=false;
      if(mode==='drill')reset(null,makeDrillText(drillTargets));else reset();focusInput();return;}
-   if(e.key==='Escape'&&focused){if(mode==='drill')exitDrill();else{mode='test';reset();focusInput();}}
+   if(e.key==='Escape'){if(manualPaused)resumeTest();else if(started&&!finished)pauseTest();else if(focused){if(mode==='drill')exitDrill();else{mode='test';reset();focusInput();}}}
    /* Hidden input is cleared per keystroke, so Backspace needs keydown;
       the matching delete input event is deduped in processInput. */
    if(e.key==='Backspace'&&focused&&e.target&&e.target.id==='ttInput'){
@@ -1427,6 +1487,10 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
      mode='test';baseline=null;drillTargets=null;reset();focusInput();
    });
  });
+ $('ttPauseBtn').addEventListener('click',pauseTest);
+ $('ttResume').addEventListener('click',resumeTest);
+ $('ttFinishNow').addEventListener('click',function(){if(started&&!finished)finish(true);});
+ $('ttStopBtn').addEventListener('click',function(){if(started&&!finished)finish(true);});
  $('ttRestart').addEventListener('click',function(){
    if(mode==='drill')reset(null,makeDrillText(drillTargets));
    else{mode='test';baseline=null;reset();}
@@ -1532,7 +1596,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
    $('ttROkLab').textContent=T('Correct characters','حروف صحيحة');
    $('ttRBadLab').textContent=T('Incorrect characters','حروف خاطئة');
    $('ttRConsLab').textContent=T('Consistency','الثبات');
-   $('ttShortcut').textContent=T('Shortcut: Tab then Enter restarts. Esc resets.',
+   $('ttShortcut').textContent=T('Shortcut: Tab then Enter restarts. Esc pauses or resumes.',
      'اختصار: Tab ثم Enter للبدء من جديد. Esc للإعادة.');
    $('ttClearSession').textContent=T('Clear session progress','مسح تقدم الجلسة');
    overlay.innerHTML='Click here or just start typing to continue.'+
@@ -1576,7 +1640,7 @@ body.tt-lang-ar .tt-custom textarea{direction:auto}
  reset();
  if(window.innerWidth>640)focusInput(); /* desktop autofocus; mobile taps to open keyboard */
  /* test hooks (read-only state for QA) */
- window.__tt={state:function(){var s=stats();return{pos:pos,started:started,finished:finished,duration:duration,
+ window.__tt={state:function(){var s=stats();return{pos:pos,started:started,finished:finished,paused:manualPaused,earlyFinish:earlyFinish,duration:duration,
    wpm:s.wpm,acc:s.acc,trueAcc:s.trueAcc,typos:s.typos,ok:s.ok,bad:s.bad,totalKeys:totalKeys,correctKeys:correctKeys,
    logLength:keyLog.length,diagnosis:diagnose(),mode:mode,graphBuckets:graphBuckets.slice(),
    drillTargets:drillTargets,baseline:baseline?{wpm:baseline.wpm,trueAcc:baseline.trueAcc,typos:baseline.typos,duration:baseline.duration,targetErrors:baseline.targetErrors}:null,
