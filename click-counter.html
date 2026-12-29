@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Click Counter", "description": "Click counter with CPS, timed rounds, limits and auto-clicker.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Mohamed Elsherbiny"}}</script>
 <style>
 :root{--bg:#0a0a0f;--surface:#12121c;--surface2:#171221;--text:#f4f4f8;--silver:#c8c8d0;--muted:#9a9aa8;
@@ -374,6 +374,32 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 .flogo,footer .flogo{fill:#c355f6!important}.flogo path,footer .flogo path{fill:#c355f6!important;stroke:none!important}
 @media(max-width:640px){.hero h1{letter-spacing:.16em!important;text-indent:.16em}.hero .sub,.sub{font-size:12px!important;letter-spacing:.11em!important}}
 </style>
+<style>
+/* v24 perf-lite (auto: Save-Data/very weak device; or session-only manual
+   choice via __etPerf.set; never persistent, no storage on NoSleep) */
+html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-play-state:paused!important}
+html.perf-lite .particle{display:none!important}
+html.perf-lite *{will-change:auto!important}
+html.perf-lite .page-bg .scene{filter:none!important}
+html.perf-lite :is(.card,.principle,.control-card,.menu,.modal-backdrop,.status-pill,.tool-card,.topnav-bar,.tt-overlay,.v7-signature,.v7-tools a,a.tool,footer){-webkit-backdrop-filter:blur(6px) saturate(1.05)!important;backdrop-filter:blur(6px) saturate(1.05)!important}
+html.perf-lite :is(.tool-card,.card,a.tool){box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+</style>
+<script>
+/* v24 adaptive performance: invisible auto-lite for weak devices / Save-Data.
+   Manual choice is session-only (sessionStorage), never persistent tracking. */
+(function(){try{var d=document.documentElement,lite=false;
+ try{lite=sessionStorage.getItem('et-perf')==='lite';}catch(e){}
+ if(!lite){var c=navigator.connection;
+  lite=!!(c&&c.saveData)||(navigator.deviceMemory>0&&navigator.deviceMemory<=2)||
+       (navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2);}
+ if(lite)d.classList.add('perf-lite');
+ document.addEventListener('visibilitychange',function(){
+  d.classList.toggle('tab-hidden',document.hidden);});
+ window.__etPerf={get lite(){return d.classList.contains('perf-lite');},
+  set:function(m){try{sessionStorage.setItem('et-perf',m);}catch(e){}
+   d.classList.toggle('perf-lite',m==='lite');}};
+}catch(e){}})();
+</script>
 </head>
 <body class="tool-page">
 <div class="page-bg" aria-hidden="true"><div class="scene"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="vignette" cx="50%" cy="45%" r="68%"><stop offset="0%" stop-color="#0a0a0f" stop-opacity="0"/><stop offset="100%" stop-color="#050508" stop-opacity="0.72"/></radialGradient></defs><rect width="1920" height="1080" fill="#0a0a0f"/><g fill="none"><path class="edge main" pathLength="100" d="M55,0 L255,215"/><path class="edge main" pathLength="100" d="M1865,0 L1665,215"/><path class="edge main" pathLength="100" d="M0,315 L115,315 L200,415 L200,585"/><path class="edge main" pathLength="100" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="edge main" pathLength="100" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="edge main" pathLength="100" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="edge dim" pathLength="100" d="M0,395 L70,395 L140,480 L140,640"/><path class="edge dim" pathLength="100" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="edge dim" pathLength="100" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="edge dim" pathLength="100" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="edge dim" pathLength="100" d="M455,905 L455,1080"/><path class="edge dim" pathLength="100" d="M1465,905 L1465,1080"/></g><g class="travel"><path class="t-under" pathLength="100" style="animation-delay:0s" d="M55,0 L255,215"/><path class="t-core" pathLength="100" style="animation-delay:0s" d="M55,0 L255,215"/><path class="t-under" pathLength="100" style="animation-delay:0s" d="M1865,0 L1665,215"/><path class="t-core" pathLength="100" style="animation-delay:0s" d="M1865,0 L1665,215"/><path class="t-under" pathLength="100" style="animation-delay:-2.25s" d="M0,315 L115,315 L200,415 L200,585"/><path class="t-core" pathLength="100" style="animation-delay:-2.25s" d="M0,315 L115,315 L200,415 L200,585"/><path class="t-under" pathLength="100" style="animation-delay:-2.25s" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="t-core" pathLength="100" style="animation-delay:-2.25s" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="t-under" pathLength="100" style="animation-delay:-4.5s" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="t-core" pathLength="100" style="animation-delay:-4.5s" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="t-under" pathLength="100" style="animation-delay:-4.5s" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="t-core" pathLength="100" style="animation-delay:-4.5s" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="t-under" pathLength="100" style="animation-delay:-6.75s" d="M0,395 L70,395 L140,480 L140,640"/><path class="t-core" pathLength="100" style="animation-delay:-6.75s" d="M0,395 L70,395 L140,480 L140,640"/><path class="t-under" pathLength="100" style="animation-delay:-6.75s" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="t-core" pathLength="100" style="animation-delay:-6.75s" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="t-under" pathLength="100" style="animation-delay:-9s" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="t-core" pathLength="100" style="animation-delay:-9s" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="t-under" pathLength="100" style="animation-delay:-9s" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="t-core" pathLength="100" style="animation-delay:-9s" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="t-under" pathLength="100" style="animation-delay:-11.25s" d="M455,905 L455,1080"/><path class="t-core" pathLength="100" style="animation-delay:-11.25s" d="M455,905 L455,1080"/><path class="t-under" pathLength="100" style="animation-delay:-11.25s" d="M1465,905 L1465,1080"/><path class="t-core" pathLength="100" style="animation-delay:-11.25s" d="M1465,905 L1465,1080"/></g><rect width="1920" height="1080" fill="url(#vignette)" pointer-events="none"/></svg></div><div class="safe-scrim"></div><div class="rails"></div></div>
@@ -494,7 +520,7 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 /* Slow particles: 12 mirrored pairs (left = exact mirror of right,
    same size/duration/delay, drift mirrored) spread over page height. */
 (function(){
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('perf-lite'))return;
  var host=document.querySelector('.page-bg');if(!host)return;
  var h=Math.max(document.body.scrollHeight,innerHeight);
  var seeds=[[6,.08,2.6,44,-6],[14,.22,1.8,52,-18],[22,.05,2.2,48,-30],[9,.38,1.5,58,-12],
@@ -517,6 +543,7 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
      roundLive=false,finished=false,autoId=null,audioCtx=null,animRestarts=0,btnAnim=null,countAnim=null;
  var $=function(id){return document.getElementById(id);};
  var countEl=$('ccCount'),btn=$('clickBtn'),status=$('ccStatus');
+ var soundEl=$('ccSound'),vibrateEl=$('ccVibrate'),goalWrapEl=$('ccGoalWrap'),goalBarEl=$('ccGoalBar');
  function step(){return Math.max(1,+ $('ccStep').value||1);}
  function limit(){return Math.max(0,+ $('ccLimit').value||0);}
  function fmt(ms){var s=Math.floor(ms/1000);
@@ -552,8 +579,9 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
   var lim=limit();
   if(lim>0&&count>=lim){count=lim;}
   stamps.push(now);
-  if($('ccSound').checked)clickSound();
-  if($('ccVibrate').checked&&navigator.vibrate)navigator.vibrate(8);
+  if(soundEl.checked)clickSound();
+  if(vibrateEl.checked&&navigator.vibrate)navigator.vibrate(8);
+  kickLoop();
   countEl.textContent=count;
   /* react to EVERY press: restart the spring animation immediately */
   animRestarts++;
@@ -620,18 +648,23 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
   var cpm=elapsedMs>250?Math.round(count/(elapsedMs/60000)):count*60;
   $('ccCps').textContent=cps;$('ccCpm').textContent=cpm;
   $('ccPeak').textContent=peak;$('ccElapsed').textContent=fmt(elapsedMs);}
+ /* v24: the stats loop runs only while a round is live or clicks are
+    still decaying (1s window); idle page = zero rAF work. */
+ var loopOn=false,lastClickAt=0;
+ function kickLoop(){lastClickAt=performance.now();
+  if(!loopOn){loopOn=true;requestAnimationFrame(loop);}}
  function loop(){
   var now=performance.now();
   updateStats(now);
   var lim=limit();
-  $('ccGoalWrap').hidden=!(lim>0);
-  if(lim>0)$('ccGoalBar').style.width=Math.min(100,count/lim*100)+'%';
+  goalWrapEl.hidden=!(lim>0);
+  if(lim>0)goalBarEl.style.width=Math.min(100,count/lim*100)+'%';
   if(roundLive&&timerEndAt){
    var left=timerEndAt-now;
    if(left<=0){elapsedMs=timerSec*1000;finish('Time up.');}
    else status.textContent='Round running — '+Math.ceil(left/1000)+' seconds left.';}
-  requestAnimationFrame(loop);}
- requestAnimationFrame(loop);
+  if(roundLive||now-lastClickAt<1200)requestAnimationFrame(loop);
+  else{loopOn=false;updateStats(now);}}
  window.__ccState=function(){return{count:count,peak:peak,finished:finished,
   cps:+$('ccCps').textContent,cpm:+$('ccCpm').textContent,auto:!!autoId,animRestarts:animRestarts,elapsedMs:Math.round(elapsedMs)};};
 })();

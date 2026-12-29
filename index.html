@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Elsherbiny Tools", "author": {"@type": "Person", "name": "Mohamed Elsherbiny"}}</script>
 <style>
 :root{--bg:#0a0a0f;--surface:#12121c;--surface2:#171221;--text:#f4f4f8;--silver:#c8c8d0;--muted:#9a9aa8;
@@ -331,6 +331,32 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 .flogo,footer .flogo{fill:#c355f6!important}.flogo path,footer .flogo path{fill:#c355f6!important;stroke:none!important}
 @media(max-width:640px){.hero h1{font-size:clamp(28px,4.6vw,44px)!important;letter-spacing:.16em!important;text-indent:.16em}.hero .sub,.sub{font-size:12px!important;letter-spacing:.11em!important}}
 </style>
+<style>
+/* v24 perf-lite (auto: Save-Data/very weak device; or session-only manual
+   choice via __etPerf.set; never persistent, no storage on NoSleep) */
+html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-play-state:paused!important}
+html.perf-lite .particle{display:none!important}
+html.perf-lite *{will-change:auto!important}
+html.perf-lite .page-bg .scene{filter:none!important}
+html.perf-lite :is(.card,.principle,.control-card,.menu,.modal-backdrop,.status-pill,.tool-card,.topnav-bar,.tt-overlay,.v7-signature,.v7-tools a,a.tool,footer){-webkit-backdrop-filter:blur(6px) saturate(1.05)!important;backdrop-filter:blur(6px) saturate(1.05)!important}
+html.perf-lite :is(.tool-card,.card,a.tool){box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+</style>
+<script>
+/* v24 adaptive performance: invisible auto-lite for weak devices / Save-Data.
+   Manual choice is session-only (sessionStorage), never persistent tracking. */
+(function(){try{var d=document.documentElement,lite=false;
+ try{lite=sessionStorage.getItem('et-perf')==='lite';}catch(e){}
+ if(!lite){var c=navigator.connection;
+  lite=!!(c&&c.saveData)||(navigator.deviceMemory>0&&navigator.deviceMemory<=2)||
+       (navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2);}
+ if(lite)d.classList.add('perf-lite');
+ document.addEventListener('visibilitychange',function(){
+  d.classList.toggle('tab-hidden',document.hidden);});
+ window.__etPerf={get lite(){return d.classList.contains('perf-lite');},
+  set:function(m){try{sessionStorage.setItem('et-perf',m);}catch(e){}
+   d.classList.toggle('perf-lite',m==='lite');}};
+}catch(e){}})();
+</script>
 </head>
 <body class="hub-page">
 <div class="page-bg" aria-hidden="true"><div class="scene"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="vignette" cx="50%" cy="45%" r="68%"><stop offset="0%" stop-color="#0a0a0f" stop-opacity="0"/><stop offset="100%" stop-color="#050508" stop-opacity="0.72"/></radialGradient></defs><rect width="1920" height="1080" fill="#0a0a0f"/><g fill="none"><path class="edge main" pathLength="100" d="M55,0 L255,215"/><path class="edge main" pathLength="100" d="M1865,0 L1665,215"/><path class="edge main" pathLength="100" d="M0,315 L115,315 L200,415 L200,585"/><path class="edge main" pathLength="100" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="edge main" pathLength="100" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="edge main" pathLength="100" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="edge dim" pathLength="100" d="M0,395 L70,395 L140,480 L140,640"/><path class="edge dim" pathLength="100" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="edge dim" pathLength="100" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="edge dim" pathLength="100" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="edge dim" pathLength="100" d="M455,905 L455,1080"/><path class="edge dim" pathLength="100" d="M1465,905 L1465,1080"/></g><g class="travel"><path class="t-under" pathLength="100" style="animation-delay:0s" d="M55,0 L255,215"/><path class="t-core" pathLength="100" style="animation-delay:0s" d="M55,0 L255,215"/><path class="t-under" pathLength="100" style="animation-delay:0s" d="M1865,0 L1665,215"/><path class="t-core" pathLength="100" style="animation-delay:0s" d="M1865,0 L1665,215"/><path class="t-under" pathLength="100" style="animation-delay:-2.25s" d="M0,315 L115,315 L200,415 L200,585"/><path class="t-core" pathLength="100" style="animation-delay:-2.25s" d="M0,315 L115,315 L200,415 L200,585"/><path class="t-under" pathLength="100" style="animation-delay:-2.25s" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="t-core" pathLength="100" style="animation-delay:-2.25s" d="M1920,315 L1805,315 L1720,415 L1720,585"/><path class="t-under" pathLength="100" style="animation-delay:-4.5s" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="t-core" pathLength="100" style="animation-delay:-4.5s" d="M0,655 L45,655 L130,770 L130,860 L205,975 L205,1080"/><path class="t-under" pathLength="100" style="animation-delay:-4.5s" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="t-core" pathLength="100" style="animation-delay:-4.5s" d="M1920,655 L1875,655 L1790,770 L1790,860 L1715,975 L1715,1080"/><path class="t-under" pathLength="100" style="animation-delay:-6.75s" d="M0,395 L70,395 L140,480 L140,640"/><path class="t-core" pathLength="100" style="animation-delay:-6.75s" d="M0,395 L70,395 L140,480 L140,640"/><path class="t-under" pathLength="100" style="animation-delay:-6.75s" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="t-core" pathLength="100" style="animation-delay:-6.75s" d="M1920,395 L1850,395 L1780,480 L1780,640"/><path class="t-under" pathLength="100" style="animation-delay:-9s" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="t-core" pathLength="100" style="animation-delay:-9s" d="M0,735 L30,735 L100,825 L100,915 L185,1015 L185,1080"/><path class="t-under" pathLength="100" style="animation-delay:-9s" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="t-core" pathLength="100" style="animation-delay:-9s" d="M1920,735 L1890,735 L1820,825 L1820,915 L1735,1015 L1735,1080"/><path class="t-under" pathLength="100" style="animation-delay:-11.25s" d="M455,905 L455,1080"/><path class="t-core" pathLength="100" style="animation-delay:-11.25s" d="M455,905 L455,1080"/><path class="t-under" pathLength="100" style="animation-delay:-11.25s" d="M1465,905 L1465,1080"/><path class="t-core" pathLength="100" style="animation-delay:-11.25s" d="M1465,905 L1465,1080"/></g><rect width="1920" height="1080" fill="url(#vignette)" pointer-events="none"/></svg></div><div class="safe-scrim"></div><div class="rails"></div><svg class="long-lines" viewBox="0 0 1920 3000" preserveAspectRatio="none" aria-hidden="true"><g fill="none"><path class="edge main" pathLength="100" d="M70,0 L70,2560 L300,2820 L455,2900 L455,3000"/><path class="edge main" pathLength="100" d="M1850,0 L1850,2560 L1620,2820 L1465,2900 L1465,3000"/><path class="edge dim" pathLength="100" d="M130,0 L130,2480 L330,2760 L520,2860 L520,3000"/><path class="edge dim" pathLength="100" d="M1790,0 L1790,2480 L1590,2760 L1400,2860 L1400,3000"/></g><g class="travel"><path class="t-under" pathLength="100" style="animation-delay:-13.5s" d="M70,0 L70,2560 L300,2820 L455,2900 L455,3000"/><path class="t-core" pathLength="100" style="animation-delay:-13.5s" d="M70,0 L70,2560 L300,2820 L455,2900 L455,3000"/><path class="t-under" pathLength="100" style="animation-delay:-13.5s" d="M1850,0 L1850,2560 L1620,2820 L1465,2900 L1465,3000"/><path class="t-core" pathLength="100" style="animation-delay:-13.5s" d="M1850,0 L1850,2560 L1620,2820 L1465,2900 L1465,3000"/><path class="t-under" pathLength="100" style="animation-delay:-15.75s" d="M130,0 L130,2480 L330,2760 L520,2860 L520,3000"/><path class="t-core" pathLength="100" style="animation-delay:-15.75s" d="M130,0 L130,2480 L330,2760 L520,2860 L520,3000"/><path class="t-under" pathLength="100" style="animation-delay:-15.75s" d="M1790,0 L1790,2480 L1590,2760 L1400,2860 L1400,3000"/><path class="t-core" pathLength="100" style="animation-delay:-15.75s" d="M1790,0 L1790,2480 L1590,2760 L1400,2860 L1400,3000"/></g></svg></div>
@@ -411,7 +437,7 @@ footer .flogo path{fill:#ffffff!important;stroke:none!important}
 /* Slow particles: 12 mirrored pairs (left = exact mirror of right,
    same size/duration/delay, drift mirrored) spread over page height. */
 (function(){
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('perf-lite'))return;
  var host=document.querySelector('.page-bg');if(!host)return;
  var h=Math.max(document.body.scrollHeight,innerHeight);
  var seeds=[[6,.08,2.6,44,-6],[14,.22,1.8,52,-18],[22,.05,2.2,48,-30],[9,.38,1.5,58,-12],

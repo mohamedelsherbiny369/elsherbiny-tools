@@ -817,6 +817,28 @@ body.theme-on .control-card{background:linear-gradient(180deg,rgba(195,85,246,.1
  .stage{padding-bottom:14px!important}
 }
 </style>
+<style>
+/* v24 perf-lite (auto: Save-Data/very weak device; or session-only manual
+   choice via __etPerf.set; never persistent, no storage on NoSleep) */
+html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-play-state:paused!important}
+html.perf-lite .particle{display:none!important}
+html.perf-lite *{will-change:auto!important}
+html.perf-lite .page-bg .scene{filter:none!important}
+html.perf-lite :is(.card,.principle,.control-card,.menu,.modal-backdrop,.status-pill,.tool-card,.topnav-bar,.tt-overlay,.v7-signature,.v7-tools a,a.tool,footer){-webkit-backdrop-filter:blur(6px) saturate(1.05)!important;backdrop-filter:blur(6px) saturate(1.05)!important}
+html.perf-lite :is(.tool-card,.card,a.tool){box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+@media(prefers-reduced-motion:reduce){.logo-btn,.action-btn--primary.attention{animation:none!important}}
+</style>
+<script>
+/* v24 adaptive performance (NoSleep): auto-lite only. No cookies, no storage
+   reads or writes on this page, ever. */
+(function(){try{var d=document.documentElement,c=navigator.connection;
+ if(!!(c&&c.saveData)||(navigator.deviceMemory>0&&navigator.deviceMemory<=2)||
+    (navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2))
+  d.classList.add('perf-lite');
+ document.addEventListener('visibilitychange',function(){
+  d.classList.toggle('tab-hidden',document.hidden);});
+}catch(e){}})();
+</script>
 </head>
 <body class="theme-off pre-splash">
 
@@ -1424,9 +1446,11 @@ function render() {
   /* travelling light speed: same particles, faster lap while ON.
      playbackRate changes are continuous — the particle never jumps. */
   const rate = on ? 2.25 : 1;
-  document.querySelectorAll('#travel path').forEach((p) => {
-    p.getAnimations().forEach((a) => { a.playbackRate = rate; });
-  });
+  if (render._rate !== rate) { /* v24: only touch animations on change */
+    render._rate = rate;
+    (render._paths || (render._paths = document.querySelectorAll('#travel path')))
+      .forEach((p) => { p.getAnimations().forEach((a) => { a.playbackRate = rate; }); });
+  }
 
   /* pill — single text node, swapped instantly. v2.9.10: the pill only
      claims the protection the tool CURRENTLY holds — if the browser
@@ -1440,7 +1464,7 @@ function render() {
   else if (!WAKE_SUPPORTED) pill = S.mode === 'indef' ? 'NO SLEEP — KEEP-ALIVE ON' : 'NO SLEEP — ' + fmt(S.remainingMs / 1000) + ' LEFT';
   else if (S.mode === 'indef') pill = 'NO SLEEP — SCREEN STAYS AWAKE';
   else pill = 'NO SLEEP — ' + fmt(S.remainingMs / 1000) + ' LEFT';
-  els.pillText.textContent = pill;
+  if (els.pillText.textContent !== pill) els.pillText.textContent = pill;
   els.statusPill.classList.toggle('warn', !!lockLost);
   els.logoHint.textContent = lockLost
     ? 'Protection was paused by the browser — click anywhere to restore it'
@@ -1456,7 +1480,7 @@ function render() {
   else if (S.mode === 'indef') cd = fmt(elapsedMs(now) / 1000);
   else if (!on && S.armedSec) cd = fmt(S.armedSec);
   else cd = '00:00:00';
-  els.countdown.textContent = cd;
+  if (els.countdown.textContent !== cd) els.countdown.textContent = cd;
 
   /* progress */
   const ratio = (S.mode === 'timer' && S.totalSec)
@@ -1475,8 +1499,10 @@ function render() {
   els.btnReset.disabled = !(on || S.armedSec > 0);
 
   /* presets: selectable only while idle; selection reflects the armed pick */
-  els.presetsRow.querySelectorAll('.preset-btn').forEach((b) => { b.disabled = on; });
-  els.presetsRow.querySelectorAll('[data-minutes]').forEach((b) => {
+  (render._pb || (render._pb = els.presetsRow.querySelectorAll('.preset-btn')))
+    .forEach((b) => { b.disabled = on; });
+  (render._pm || (render._pm = els.presetsRow.querySelectorAll('[data-minutes]')))
+    .forEach((b) => {
     b.classList.toggle('selected', S.armedSource === 'preset' && Number(b.dataset.minutes) * 60 === S.armedSec);
   });
   els.btnCustom.classList.toggle('selected', S.armedSource === 'custom');
@@ -1499,6 +1525,9 @@ function renderDynamic() {
     S.remainingMs = Math.max(0, S.endAt - performance.now());
     if (S.remainingMs <= 0) { finishTimer(); return; }
   }
+  /* v24: fully idle (off, nothing armed by clock) needs no 10x/s re-render;
+     every state change already calls render() directly */
+  if (S.mode === 'off' && S.armedSource !== 'until' && !S.done) return;
   render();
 }
 setInterval(renderDynamic, 100);
@@ -1787,15 +1816,6 @@ render();
 })();
 </script>
 <script>(function(){var d=document.getElementById('toolsDropdown'),b=document.getElementById('toolsMenuBtn');if(!d||!b)return;b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();</script>
-<script>
-/* Elsherbiny Tools shared-shell session cleanup: read-only check. If the
-   typing tool's static session cookie is absent, a new browser session has
-   started, so delete its temporary session cache. Never sets the cookie. */
-(function(){try{
- if(!/(?:^|; )et_session=1(?:;|$)/.test(document.cookie)&&
-    localStorage.getItem('et-typing-session-v1')!==null)
-   localStorage.removeItem('et-typing-session-v1');
-}catch(e){}})();
-</script>
+<!-- v24: shared-shell session cleanup intentionally absent here: NoSleep touches zero cookies/storage. It still runs on all other pages. -->
 </body>
 </html>
